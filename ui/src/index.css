@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --bg-canvas: #fff8ee;
+  --bg-sidebar: #fbf1e2;
+  --bg-card: #ffffff;
+  --bg-subtle: #f5ead8;
+  --bg-rail: #f0e4d0;
+  --border-warm: #e5d4bc;
+  --text-primary: #2a1e16;
+  --text-secondary: #685547;
+  --text-muted: #8c7868;
+  --accent-terracotta: #d95d39;
+  --accent-wood: #8b5a2b;
+  --accent-teal: #0f766e;
+
+  --lane-p0-safety: #e5484d;
+  --lane-p0-legal: #8e4ec6;
+  --lane-p1: #f76b15;
+  --lane-p2: #ffb224;
+  --lane-p3: #3e63dd;
+  --lane-p4: #30a46c;
+  --lane-human: #8b8d98;
+}
+
+.dark {
+  --bg-canvas: #1c1714;
+  --bg-sidebar: #231d19;
+  --bg-card: #2a221d;
+  --bg-subtle: #332922;
+  --bg-rail: #211a16;
+  --border-warm: #42352c;
+  --text-primary: #f8efe4;
+  --text-secondary: #cbb9a8;
+  --text-muted: #9c8878;
+  --accent-terracotta: #ea6f4a;
+  --accent-wood: #c08a53;
+  --accent-teal: #2dd4bf;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Baloo 2", "Inter", sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.triage-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 4px 14px rgba(58, 36, 18, 0.06);
+}
+
+.dark .triage-card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.gloss-pill {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes p0EdgePulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 0 rgba(229, 72, 77, 0);
+  }
+  50% {
+    box-shadow: inset 0 0 36px 8px rgba(229, 72, 77, 0.38);
+  }
+}
+
+.p0-screen-pulse {
+  animation: p0EdgePulse 0.8s ease-in-out 3;
+}

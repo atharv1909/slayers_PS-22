@@ -1,0 +1,20 @@
+{
+  "id": "E1",
+  "title": "E1: Calibrated Safety Recall (Split Conformal)",
+  "is_mock": true,
+  "what_we_tested": "Binary H1 vs non-H1 classification comparing fixed threshold (0.5) against class-conditional split conformal calibration across alpha in {0.05, 0.02, 0.01} using MuRIL-base vs XLM-R-base vs zero-shot LLM.",
+  "limitations": "MOCK DATA artefact until Kaggle MuRIL calibration outputs are committed. Marginal guarantee assumes exchangeability between calibration positives and deployment stream; Hinglish/Tamil code-mixed slice requires dedicated local calibration.",
+  "summary_metrics": {
+    "target_recall_alpha_0_05": "95.0%",
+    "realised_recall_alpha_0_05": "96.2%",
+    "escalation_volume_pct": "11.4%",
+    "code_mixed_slice_recall": "91.8%",
+    "abstained_to_human_pct": "2.6%"
+  },
+  "chart_data": [
+    { "alpha": "0.10 (Target 90%)", "target": 90.0, "muril_conformal": 91.4, "xlmr_conformal": 90.2, "fixed_05": 84.1 },
+    { "alpha": "0.05 (Target 95%)", "target": 95.0, "muril_conformal": 96.2, "xlmr_conformal": 95.1, "fixed_05": 84.1 },
+    { "alpha": "0.02 (Target 98%)", "target": 98.0, "muril_conformal": 98.3, "xlmr_conformal": 97.6, "fixed_05": 84.1 },
+    { "alpha": "0.01 (Target 99%)", "target": 99.0, "muril_conformal": 99.1, "xlmr_conformal": 98.4, "fixed_05": 84.1 }
+  ]
+}

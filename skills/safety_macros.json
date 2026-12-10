@@ -1,0 +1,19 @@
+{
+  "skill_id": "safety_macros",
+  "version": "1.0.0",
+  "owner": "Safety & Compliance Team",
+  "macros": {
+    "SAFETY_GEYSER_HOLD_V1": {
+      "product_category": "water_heater_geyser",
+      "language": "en",
+      "title": "Electrical Sparking / Burning Smell Holding Macro",
+      "text": "Thank you for alerting us immediately. Please switch off the geyser at the main MCB/power switch right away and do not use or touch the appliance. Our senior safety technician is being assigned to contact you within 30 minutes to inspect the unit. Please keep everyone—especially children—away from the unit until our team arrives."
+    },
+    "SAFETY_GENERAL_HOLD_V1": {
+      "product_category": "general",
+      "language": "en",
+      "title": "General Appliance Safety Holding Macro",
+      "text": "Thank you for reporting this urgently. Please unplug or switch off the appliance at the wall/MCB immediately and discontinue use. A safety specialist from our team has been paged and will contact you shortly."
+    }
+  }
+}

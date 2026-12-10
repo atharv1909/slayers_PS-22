@@ -1,0 +1,44 @@
+{
+  "skill_id": "escalation_rules",
+  "version": "1.0.0",
+  "owners": {
+    "safety": {
+      "primary": "Ramesh Iyer (Safety Lead)",
+      "backup": "Kavitha Nair (QA Backup)",
+      "lead": "Nandini Rao (Support Lead)",
+      "channel": "slack"
+    },
+    "legal": {
+      "primary": "Adv. Meera Krishnan (Legal Counsel)",
+      "backup": "Nandini Rao (Support Lead)",
+      "lead": "Nandini Rao (Support Lead)",
+      "channel": "teams"
+    },
+    "vigilance": {
+      "primary": "Suresh Menon (Vigilance / Ops Head)",
+      "backup": "Nandini Rao (Support Lead)",
+      "lead": "Nandini Rao (Support Lead)",
+      "channel": "slack",
+      "exclude_roles": ["regional_manager"],
+      "visibility": "owner_group"
+    },
+    "social": {
+      "primary": "Priya Subramanian (Social Media Lead)",
+      "backup": "Nandini Rao (Support Lead)",
+      "lead": "Nandini Rao (Support Lead)",
+      "channel": "slack"
+    },
+    "billing": {
+      "primary": "Karthik V. (Billing Desk)",
+      "backup": "Nandini Rao (Support Lead)",
+      "lead": "Nandini Rao (Support Lead)",
+      "channel": "feed"
+    },
+    "support": {
+      "primary": "Support Queue Pool (6 Agents)",
+      "backup": "Nandini Rao (Support Lead)",
+      "lead": "Nandini Rao (Support Lead)",
+      "channel": "feed"
+    }
+  }
+}

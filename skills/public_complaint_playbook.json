@@ -1,0 +1,16 @@
+{
+  "skill_id": "public_complaint_playbook",
+  "version": "1.0.0",
+  "rules": [
+    "Never admit liability or defect in public.",
+    "Never promise a refund, replacement, or monetary compensation in public.",
+    "Never include order numbers, phone numbers, email addresses, or home addresses (PII) in public.",
+    "Never confirm, deny, or speculate on staff misconduct or fraud allegations in public.",
+    "Always include a polite redirect to DM or private support channel.",
+    "Keep X replies <= 280 characters; Instagram replies <= 500 characters."
+  ],
+  "templates": {
+    "H4_VIRAL_PUBLIC_ACK": "We're sorry to hear about your experience with your appliance. Our team would like to look into this right away—please DM us your contact details or order reference so we can assist you privately.",
+    "H3_VIGILANCE_HOLDING": "Thank you for flagging this. We take service standards seriously and are looking into this internally. Please DM us your contact details so our team can follow up privately."
+  }
+}

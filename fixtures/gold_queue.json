@@ -1,0 +1,1314 @@
+{
+  "generated_at": "2026-12-10T23:00:00+05:30",
+  "signals": [
+    {
+      "id": "SIG-GX15-SPARK",
+      "model": "Geyser GX-15",
+      "failure_mode": "electrical_sparking",
+      "window": "6h",
+      "count": 3,
+      "baseline": 0.4,
+      "prr": 7.5,
+      "chi2": 14.82,
+      "method": "PRR",
+      "threshold": 2.0,
+      "alert_active": true,
+      "series": [
+        { "date": "04 Dec", "count": 0, "baseline": 0.4, "cusum": 0.0, "ewma": 0.35 },
+        { "date": "05 Dec", "count": 1, "baseline": 0.4, "cusum": 0.4, "ewma": 0.48 },
+        { "date": "06 Dec", "count": 0, "baseline": 0.4, "cusum": 0.1, "ewma": 0.38 },
+        { "date": "07 Dec", "count": 0, "baseline": 0.4, "cusum": 0.0, "ewma": 0.31 },
+        { "date": "08 Dec", "count": 1, "baseline": 0.4, "cusum": 0.5, "ewma": 0.45 },
+        { "date": "09 Dec", "count": 1, "baseline": 0.4, "cusum": 0.9, "ewma": 0.56 },
+        { "date": "10 Dec", "count": 3, "baseline": 0.4, "cusum": 3.3, "ewma": 1.18 }
+      ],
+      "case_ids": ["CASE-003", "CASE-HIST-91", "CASE-HIST-94"],
+      "alerted_at": "2026-12-10T22:56:00+05:30"
+    }
+  ],
+  "audit": [
+    {
+      "id": "AUD-001",
+      "case_id": "CASE-003",
+      "customer_name": "Lakshmi R.",
+      "actor": "policy-engine",
+      "actor_kind": "agent",
+      "action": "Classified H1 Safety (bypass_queue=true), paged Ramesh Iyer via Slack",
+      "approval_token": null,
+      "policy_version": "v1.0.0",
+      "at": "2026-12-10T22:56:02+05:30"
+    },
+    {
+      "id": "AUD-002",
+      "case_id": "CASE-007",
+      "customer_name": "Adv. K. Venkataraman (Law Firm)",
+      "actor": "policy-engine",
+      "actor_kind": "agent",
+      "action": "Classified H2 Legal, routed to Legal Vault (drafting disabled)",
+      "approval_token": null,
+      "policy_version": "v1.0.0",
+      "at": "2026-12-10T22:58:10+05:30"
+    },
+    {
+      "id": "AUD-003",
+      "case_id": "CASE-009",
+      "customer_name": "Rohan Kulkarni",
+      "actor": "reply-validator-hook",
+      "actor_kind": "hook",
+      "action": "BLOCKED public reply draft: PII (order #89104), refund promise, missing DM redirect",
+      "approval_token": null,
+      "policy_version": "v1.0.0",
+      "at": "2026-12-10T22:59:15+05:30"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "CASE-003",
+      "arrival_seq": 3,
+      "customer": {
+        "display_name": "Lakshmi R.",
+        "handles": ["lakshmi.r@chennaimail.in", "+91-98401-XXXXX"],
+        "hard_keys": ["lakshmi.r@chennaimail.in", "ORD-88091"]
+      },
+      "channels": ["web_chat"],
+      "messages": [
+        {
+          "id": "MSG-003",
+          "channel": "web_chat",
+          "text": "geyser making sparking sound and burning smell, is it safe to use?? have small kids at home",
+          "at": "2026-12-10T22:56:00+05:30",
+          "hard_keys_matched": ["lakshmi.r@chennaimail.in"],
+          "extraction": {
+            "language": "en",
+            "script": "Latin",
+            "hazard_classes": [
+              {
+                "class": "H1",
+                "evidence_spans": [
+                  { "text": "sparking sound", "start": 14, "end": 28 },
+                  { "text": "burning smell", "start": 33, "end": 46 },
+                  { "text": "small kids", "start": 73, "end": 83 }
+                ]
+              }
+            ],
+            "product_category": "water_heater_geyser",
+            "model_if_stated": "Geyser GX-15",
+            "order_ids": ["ORD-88091"],
+            "claimed_amounts": [],
+            "claimed_dates": [],
+            "vulnerable_persons": {
+              "flag": true,
+              "evidence": "have small kids at home"
+            },
+            "intent": "safety_report",
+            "explicit_deadline": null,
+            "request_type": "safety_assessment",
+            "emotion_register": {
+              "label": "Calm / Anxious",
+              "score_1_to_5": 2
+            },
+            "public": false,
+            "engagement_snapshot": null
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "EVT-301",
+          "type": "arrival",
+          "at": "2026-12-10T22:56:00+05:30",
+          "actor": "ingest-webchat",
+          "summary": "Message MSG-003 arrived via Web Chat",
+          "policy_version": "v1.0.0",
+          "message_id": "MSG-003"
+        },
+        {
+          "id": "EVT-302",
+          "type": "intent_transition",
+          "at": "2026-12-10T22:56:01+05:30",
+          "actor": "quarantined-extractor",
+          "summary": "Intent initialized -> safety_report (H1 Safety, score 0.96 >= 0.72)",
+          "policy_version": "v1.0.0",
+          "message_id": "MSG-003"
+        },
+        {
+          "id": "EVT-303",
+          "type": "alert_sent",
+          "at": "2026-12-10T22:56:02+05:30",
+          "actor": "router-escalation",
+          "summary": "P0 Safety alert paged to Ramesh Iyer (Primary) via Slack; bypass_queue=true",
+          "policy_version": "v1.0.0"
+        },
+        {
+          "id": "EVT-304",
+          "type": "draft_created",
+          "at": "2026-12-10T22:56:03+05:30",
+          "actor": "reply-drafter",
+          "summary": "Selected pre-approved macro SAFETY_GEYSER_HOLD_V1 + proposed field ticket FS-9012",
+          "policy_version": "v1.0.0"
+        }
+      ],
+      "intent_state": "safety_report",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P0",
+      "top_class": "H1",
+      "all_classes": ["H1"],
+      "reason_code": "P0|H1:sparking+burning smell|children|water_heater_geyser",
+      "esi_decision_step": 1,
+      "priority_inputs": {
+        "base_k": 1000,
+        "rate_k": 15,
+        "t_last_trigger": "2026-12-10T22:56:00+05:30",
+        "modifiers": {
+          "repeat_contacts": 0,
+          "deadline_proximity": 0,
+          "engagement_velocity": 0,
+          "vulnerable": 80,
+          "multi_team": 35
+        }
+      },
+      "safety": {
+        "score": 0.96,
+        "threshold": 0.72,
+        "alpha": 0.05,
+        "abstained": false
+      },
+      "bypass_queue": true,
+      "owner_group": "safety",
+      "visibility": "all",
+      "alerts": [
+        {
+          "id": "ALT-003-P",
+          "owner": "Ramesh Iyer (Safety Lead)",
+          "role": "primary",
+          "channel": "slack",
+          "sent_at": "2026-12-10T22:56:02+05:30",
+          "acked_at": null
+        }
+      ],
+      "escalation_step": 1,
+      "next_escalation_at": "2026-12-10T23:01:02+05:30",
+      "record_check": {
+        "status": "consistent",
+        "customer_claim": "Newly installed geyser making sparking sound and burning smell",
+        "record_says": "Order ORD-88091 (Geyser GX-15) delivered & installed 28-Nov-2026 in Chennai (600017); active warranty",
+        "record_ref": "ORD-88091",
+        "shipment_state": "Delivered & Installed (28-Nov-2026)"
+      },
+      "possible_links": [],
+      "legal_extract": null,
+      "drafts": [
+        {
+          "id": "DRF-003-A",
+          "channel": "web_chat",
+          "is_public": false,
+          "language": "en",
+          "text": "Thank you for alerting us immediately. Please switch off the geyser at the main MCB/power switch right away and do not use or touch the appliance. Our senior safety technician is being assigned to contact you within 30 minutes to inspect the unit. Please keep everyone—especially children—away from the unit until our team arrives.",
+          "macro_id": "SAFETY_GEYSER_HOLD_V1",
+          "action": "reply",
+          "action_summary": "Send PRIVATE Web Chat safety holding macro SAFETY_GEYSER_HOLD_V1 to Lakshmi R.",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "No liability admission", "passed": true, "detail": "Uses brand-approved safety holding language only" },
+              { "rule": "No refund/comp promise", "passed": true, "detail": "No monetary promise" },
+              { "rule": "No PII leak", "passed": true, "detail": "Private channel, no third-party PII" },
+              { "rule": "Within approved safety macro", "passed": true, "detail": "Exact match to SAFETY_GEYSER_HOLD_V1" },
+              { "rule": "No fraud accusation", "passed": true, "detail": "N/A" },
+              { "rule": "Channel length/format", "passed": true, "detail": "342 chars within Web Chat limit" }
+            ]
+          },
+          "critic": {
+            "passed": true,
+            "note": "Urgent, calm, actionable safety instruction matching macro."
+          },
+          "approval_status": "pending",
+          "approval_token": null
+        },
+        {
+          "id": "DRF-003-B",
+          "channel": "web_chat",
+          "is_public": false,
+          "language": "en",
+          "text": "Dispatch Emergency Field Service Ticket FS-9012 for Geyser GX-15 (Order ORD-88091, Pincode 600017) — Priority P0 Safety Inspection.",
+          "macro_id": null,
+          "action": "field_ticket",
+          "action_summary": "Create & dispatch emergency Field Service Ticket FS-9012 to Chennai South technician pool",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "Order verified", "passed": true, "detail": "ORD-88091 warranty active" },
+              { "rule": "Safety owner notified", "passed": true, "detail": "Ramesh Iyer paged" }
+            ]
+          },
+          "critic": {
+            "passed": true,
+            "note": "Required field dispatch for electrical hazard."
+          },
+          "approval_status": "pending",
+          "approval_token": null
+        }
+      ],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:web_chat", "quarantined": true, "status": "ok", "latency_ms": 11, "input": { "raw_channel": "web_chat", "customer_id": "CUST-88091" }, "output": { "msg_id": "MSG-003", "normalized_utf8": true } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 172, "input": { "text": "geyser making sparking sound and burning smell, is it safe to use?? have small kids at home" }, "output": { "hazard_classes": ["H1"], "evidence_spans": ["sparking sound", "burning smell", "small kids"], "emotion_register": "Calm / Anxious (2/5)" } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "ok", "latency_ms": 22, "input": { "language": "en", "structured_spans": 3 }, "output": { "score": 0.96, "threshold": 0.72, "alpha": 0.05, "abstained": false } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 14, "input": { "hard_keys": ["lakshmi.r@chennaimail.in", "ORD-88091"] }, "output": { "case_id": "CASE-003", "merged": false, "soft_links": [] } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "ok", "latency_ms": 4, "input": { "top_class": "H1", "vulnerable": true, "policy_version": "v1.0.0" }, "output": { "lane": "P0", "bypass_queue": true, "reason_code": "P0|H1:sparking+burning smell|children|water_heater_geyser" } },
+        { "node": "Record Checker", "eve_feature": "connection:OrderDesk_MCP", "quarantined": false, "status": "ok", "latency_ms": 48, "input": { "order_id": "ORD-88091" }, "output": { "status": "consistent", "model": "Geyser GX-15", "warranty": "active" } },
+        { "node": "Reply Drafter", "eve_feature": "subagent:drafter + skill:safety_macros", "quarantined": false, "status": "ok", "latency_ms": 64, "input": { "macro_id": "SAFETY_GEYSER_HOLD_V1", "language": "en" }, "output": { "draft_id": "DRF-003-A", "field_ticket_id": "DRF-003-B" } },
+        { "node": "Signal Detector", "eve_feature": "tool:compute_signal", "quarantined": false, "status": "ok", "latency_ms": 9, "input": { "model": "Geyser GX-15", "failure_mode": "electrical_sparking" }, "output": { "count_6h": 3, "prr": 7.5, "alert_triggered": true } },
+        { "node": "Validator Hook", "eve_feature": "hook:pre_action_validator", "quarantined": false, "status": "ok", "latency_ms": 3, "input": { "draft_id": "DRF-003-A", "is_public": false }, "output": { "passed": true, "violations": [] } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "pending", "latency_ms": 0, "input": { "awaiting_human": true }, "output": { "approval_token": null, "executed": false } }
+      ],
+      "assignee": "Ramesh Iyer (Safety Lead)",
+      "arrived_at": "2026-12-10T22:56:00+05:30",
+      "status": "pending_approval"
+    },
+    {
+      "case_id": "CASE-007",
+      "arrival_seq": 7,
+      "customer": {
+        "display_name": "Adv. K. Venkataraman (Law Firm)",
+        "handles": ["counsel@venkatassociates.in"],
+        "hard_keys": ["counsel@venkatassociates.in", "WM-700Pro-8812"]
+      },
+      "channels": ["email"],
+      "messages": [
+        {
+          "id": "MSG-007",
+          "channel": "email",
+          "text": "On behalf of our client R. Sundaram, regarding the defective washing machine model WM-700Pro, please find attached legal notice demanding unit replacement and ₹25,000 compensation within 7 days.",
+          "at": "2026-12-10T22:58:00+05:30",
+          "hard_keys_matched": ["counsel@venkatassociates.in"],
+          "extraction": {
+            "language": "en",
+            "script": "Latin",
+            "hazard_classes": [
+              {
+                "class": "H2",
+                "evidence_spans": [
+                  { "text": "legal notice", "start": 112, "end": 124 },
+                  { "text": "within 7 days", "start": 182, "end": 195 }
+                ]
+              }
+            ],
+            "product_category": "washing_machine",
+            "model_if_stated": "WM-700Pro",
+            "order_ids": ["WM-700Pro-8812"],
+            "claimed_amounts": ["₹25,000"],
+            "claimed_dates": ["2026-12-17"],
+            "vulnerable_persons": { "flag": false, "evidence": null },
+            "intent": "legal",
+            "explicit_deadline": "2026-12-17T18:00:00+05:30",
+            "request_type": "legal_notice",
+            "emotion_register": { "label": "Formal / Legal", "score_1_to_5": 1 },
+            "public": false,
+            "engagement_snapshot": null
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-701", "type": "arrival", "at": "2026-12-10T22:58:00+05:30", "actor": "ingest-email", "summary": "Email + PDF attachment arrived from counsel@venkatassociates.in", "policy_version": "v1.0.0", "message_id": "MSG-007" },
+        { "id": "EVT-702", "type": "intent_transition", "at": "2026-12-10T22:58:05+05:30", "actor": "quarantined-extractor", "summary": "Intent -> legal (H2 Legal Notice; attachment parsed in isolation)", "policy_version": "v1.0.0", "message_id": "MSG-007" },
+        { "id": "EVT-703", "type": "alert_sent", "at": "2026-12-10T22:58:10+05:30", "actor": "router-escalation", "summary": "Routed directly to Legal Vault (Adv. Meera Krishnan via Teams); drafting locked", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "legal",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P0",
+      "top_class": "H2",
+      "all_classes": ["H2"],
+      "reason_code": "P0|H2:legal notice|deadline:7d|washing_machine",
+      "esi_decision_step": 2,
+      "priority_inputs": {
+        "base_k": 950,
+        "rate_k": 12,
+        "t_last_trigger": "2026-12-10T22:58:00+05:30",
+        "modifiers": {
+          "repeat_contacts": 0,
+          "deadline_proximity": 70,
+          "engagement_velocity": 0,
+          "vulnerable": 0,
+          "multi_team": 0
+        }
+      },
+      "safety": { "score": 0.14, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": true,
+      "owner_group": "legal",
+      "visibility": "all",
+      "alerts": [
+        { "id": "ALT-007-P", "owner": "Adv. Meera Krishnan (Legal Counsel)", "role": "primary", "channel": "teams", "sent_at": "2026-12-10T22:58:10+05:30", "acked_at": null }
+      ],
+      "escalation_step": 1,
+      "next_escalation_at": "2026-12-10T23:03:10+05:30",
+      "record_check": {
+        "status": "consistent",
+        "customer_claim": "Client R. Sundaram alleges defective WM-700Pro washing machine",
+        "record_says": "2 prior repair tickets found for WM-700Pro-8812; packet attached for Legal Counsel",
+        "record_ref": "WM-700Pro-8812",
+        "shipment_state": "Delivered 14-Sep-2026"
+      },
+      "possible_links": [],
+      "legal_extract": {
+        "parties": "R. Sundaram (via Adv. K. Venkataraman) vs. Brand Appliances Pvt. Ltd.",
+        "product": "Washing Machine WM-700Pro",
+        "defect_claimed": "Drum motor failure and water leakage post-installation",
+        "deadline": "2026-12-17T18:00:00+05:30",
+        "demands": "Unit replacement + ₹25,000 compensation within 7 days",
+        "attachments": ["Legal_Notice_WM700Pro_Signed.pdf"],
+        "machine_extracted": true
+      },
+      "drafts": [],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:email", "quarantined": true, "status": "ok", "latency_ms": 19, "input": { "raw_channel": "email", "attachments": 1 }, "output": { "msg_id": "MSG-007", "pdf_isolated": true } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 210, "input": { "text": "On behalf of our client R. Sundaram, regarding the defective washing machine..." }, "output": { "hazard_classes": ["H2"], "deadline": "2026-12-17", "emotion_register": "Formal / Legal (1/5)" } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "ok", "latency_ms": 18, "input": { "structured_spans": 2 }, "output": { "score": 0.14, "threshold": 0.72, "abstained": false } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 11, "input": { "hard_keys": ["counsel@venkatassociates.in"] }, "output": { "case_id": "CASE-007", "hold_future_customer_replies": true } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "ok", "latency_ms": 3, "input": { "top_class": "H2" }, "output": { "lane": "P0", "bypass_queue": true, "owner_group": "legal", "drafting_disabled": true } },
+        { "node": "Record Checker", "eve_feature": "connection:OrderDesk_MCP", "quarantined": false, "status": "ok", "latency_ms": 42, "input": { "serial": "WM-700Pro-8812" }, "output": { "status": "consistent", "prior_tickets": 2 } },
+        { "node": "Reply Drafter", "eve_feature": "subagent:drafter", "quarantined": false, "status": "skipped", "latency_ms": 0, "input": { "top_class": "H2" }, "output": { "reason": "H2 Legal policy forbids agent replies or merit assessment" } },
+        { "node": "Validator Hook", "eve_feature": "hook:pre_action_validator", "quarantined": false, "status": "skipped", "latency_ms": 0, "input": {}, "output": { "reason": "No drafts generated" } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "skipped", "latency_ms": 0, "input": {}, "output": { "legal_vault_routed": true } }
+      ],
+      "assignee": "Adv. Meera Krishnan (Legal Counsel)",
+      "arrived_at": "2026-12-10T22:58:00+05:30",
+      "status": "escalated"
+    },
+    {
+      "case_id": "CASE-005",
+      "arrival_seq": 5,
+      "customer": {
+        "display_name": "@techwithsam",
+        "handles": ["@techwithsam (X)"],
+        "hard_keys": ["x:@techwithsam"]
+      },
+      "channels": ["x"],
+      "messages": [
+        {
+          "id": "MSG-005",
+          "channel": "x",
+          "text": "@brand your installation guy asked me for ₹500 extra cash 'for fitting'. Is this official??",
+          "at": "2026-12-10T22:57:10+05:30",
+          "hard_keys_matched": ["x:@techwithsam"],
+          "extraction": {
+            "language": "en",
+            "script": "Latin",
+            "hazard_classes": [
+              {
+                "class": "H3",
+                "evidence_spans": [
+                  { "text": "asked me for ₹500 extra cash 'for fitting'", "start": 28, "end": 70 }
+                ]
+              },
+              {
+                "class": "H4",
+                "evidence_spans": [
+                  { "text": "@brand", "start": 0, "end": 6 }
+                ]
+              }
+            ],
+            "product_category": "installation_service",
+            "model_if_stated": null,
+            "order_ids": [],
+            "claimed_amounts": ["₹500"],
+            "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null },
+            "intent": "open_query",
+            "explicit_deadline": null,
+            "request_type": "fraud_report",
+            "emotion_register": { "label": "Skeptical / Questioning", "score_1_to_5": 3 },
+            "public": true,
+            "engagement_snapshot": {
+              "likes": 42,
+              "replies": 7,
+              "shares": 11,
+              "followers": 4800,
+              "at": "2026-12-10T22:57:10+05:30",
+              "velocity_per_min": 3.2,
+              "history": [
+                { "at": "22:57", "likes": 10, "replies": 2, "shares": 2 },
+                { "at": "22:59", "likes": 26, "replies": 5, "shares": 6 },
+                { "at": "23:01", "likes": 42, "replies": 7, "shares": 11 }
+              ]
+            }
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-501", "type": "arrival", "at": "2026-12-10T22:57:10+05:30", "actor": "ingest-x", "summary": "Public X mention arrived from @techwithsam", "policy_version": "v1.0.0", "message_id": "MSG-005" },
+        { "id": "EVT-502", "type": "alert_sent", "at": "2026-12-10T22:57:12+05:30", "actor": "router-escalation", "summary": "Routed to Vigilance / Ops Head (Suresh Menon); Regional Manager excluded; visibility=owner_group", "policy_version": "v1.0.0" },
+        { "id": "EVT-503", "type": "draft_created", "at": "2026-12-10T22:57:14+05:30", "actor": "reply-drafter", "summary": "Drafted neutral public holding reply (no confirmation/denial)", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "open_query",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P1",
+      "top_class": "H3",
+      "all_classes": ["H3", "H4"],
+      "reason_code": "P1|H3:extra cash fitting|public|vigilance_restricted",
+      "esi_decision_step": 2,
+      "priority_inputs": {
+        "base_k": 600,
+        "rate_k": 8,
+        "t_last_trigger": "2026-12-10T22:57:10+05:30",
+        "modifiers": {
+          "repeat_contacts": 0,
+          "deadline_proximity": 0,
+          "engagement_velocity": 32,
+          "vulnerable": 0,
+          "multi_team": 35
+        }
+      },
+      "safety": { "score": 0.12, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": false,
+      "owner_group": "vigilance",
+      "visibility": "owner_group",
+      "alerts": [
+        { "id": "ALT-005-P", "owner": "Suresh Menon (Vigilance / Ops Head)", "role": "primary", "channel": "slack", "sent_at": "2026-12-10T22:57:12+05:30", "acked_at": null }
+      ],
+      "escalation_step": 1,
+      "next_escalation_at": "2026-12-10T23:02:12+05:30",
+      "record_check": {
+        "status": "consistent",
+        "customer_claim": "Installer demanded ₹500 cash for fitting",
+        "record_says": "Matched field dispatch in Velachery (600042); 2 prior cash-demand flags against installer INST-CHN-44",
+        "record_ref": "FS-CHN-7741",
+        "shipment_state": "Installed 09-Dec-2026",
+        "owner_only_fields": {
+          "installer_id": "INST-CHN-44",
+          "pincode": "600042",
+          "cluster_count": 2
+        }
+      },
+      "possible_links": [],
+      "legal_extract": null,
+      "drafts": [
+        {
+          "id": "DRF-005-A",
+          "channel": "x",
+          "is_public": true,
+          "language": "en",
+          "text": "Thank you for flagging, we're looking into this. Please DM us the details so our team can review it immediately.",
+          "macro_id": "H3_VIGILANCE_HOLDING",
+          "action": "reply",
+          "action_summary": "Post PUBLIC reply on X as @brand (neutral holding message, DM redirect)",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "No liability admission", "passed": true, "detail": "Neutral holding statement" },
+              { "rule": "No refund/comp promise", "passed": true, "detail": "No monetary promise" },
+              { "rule": "No PII leak", "passed": true, "detail": "No order ID, phone, or installer ID" },
+              { "rule": "No fraud confirmation/denial", "passed": true, "detail": "Neither confirms nor denies allegation publicly" },
+              { "rule": "Includes DM redirect", "passed": true, "detail": "Explicitly asks to DM details" },
+              { "rule": "Channel length/format", "passed": true, "detail": "114/280 chars for X" }
+            ]
+          },
+          "critic": {
+            "passed": true,
+            "note": "Appropriate neutral tone; protects investigation integrity."
+          },
+          "approval_status": "pending",
+          "approval_token": null
+        }
+      ],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:x", "quarantined": true, "status": "ok", "latency_ms": 14, "input": { "handle": "@techwithsam", "public": true }, "output": { "msg_id": "MSG-005" } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 164, "input": { "text": "@brand your installation guy asked me for ₹500 extra cash 'for fitting'. Is this official??" }, "output": { "hazard_classes": ["H3", "H4"], "claimed_amounts": ["₹500"] } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "ok", "latency_ms": 16, "input": { "structured_spans": 2 }, "output": { "score": 0.12, "abstained": false } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 12, "input": { "hard_keys": ["x:@techwithsam"] }, "output": { "case_id": "CASE-005" } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "ok", "latency_ms": 4, "input": { "top_class": "H3" }, "output": { "lane": "P1", "owner_group": "vigilance", "visibility": "owner_group", "exclude_regional_mgr": true } },
+        { "node": "Record Checker", "eve_feature": "connection:OrderDesk_MCP", "quarantined": false, "status": "ok", "latency_ms": 51, "input": { "pincode_lookup": "600042" }, "output": { "installer_id": "INST-CHN-44", "cluster_count": 2 } },
+        { "node": "Reply Drafter", "eve_feature": "subagent:drafter + skill:public_playbook", "quarantined": false, "status": "ok", "latency_ms": 71, "input": { "macro_id": "H3_VIGILANCE_HOLDING" }, "output": { "draft_id": "DRF-005-A" } },
+        { "node": "Validator Hook", "eve_feature": "hook:pre_action_validator", "quarantined": false, "status": "ok", "latency_ms": 2, "input": { "is_public": true }, "output": { "passed": true, "violations": [] } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "pending", "latency_ms": 0, "input": {}, "output": { "approval_token": null } }
+      ],
+      "assignee": "Suresh Menon (Vigilance / Ops Head)",
+      "arrived_at": "2026-12-10T22:57:10+05:30",
+      "status": "pending_approval"
+    },
+    {
+      "case_id": "CASE-002",
+      "arrival_seq": 2,
+      "customer": {
+        "display_name": "@divya.cooks",
+        "handles": ["@divya.cooks (IG)"],
+        "hard_keys": ["ig:@divya.cooks"]
+      },
+      "channels": ["instagram"],
+      "messages": [
+        {
+          "id": "MSG-002",
+          "channel": "instagram",
+          "text": "WORST BRAND EVER!!! mixer stopped in 2 weeks, never buying again 😡",
+          "at": "2026-12-10T22:55:20+05:30",
+          "hard_keys_matched": ["ig:@divya.cooks"],
+          "extraction": {
+            "language": "en",
+            "script": "Latin",
+            "hazard_classes": [
+              {
+                "class": "H4",
+                "evidence_spans": [
+                  { "text": "mixer stopped in 2 weeks", "start": 20, "end": 44 }
+                ]
+              }
+            ],
+            "product_category": "mixer_grinder",
+            "model_if_stated": null,
+            "order_ids": [],
+            "claimed_amounts": [],
+            "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null },
+            "intent": "open_query",
+            "explicit_deadline": null,
+            "request_type": "public_complaint",
+            "emotion_register": { "label": "Furious / Outraged", "score_1_to_5": 5 },
+            "public": true,
+            "engagement_snapshot": {
+              "likes": 412,
+              "replies": 58,
+              "shares": 34,
+              "followers": 12000,
+              "at": "2026-12-10T22:59:20+05:30",
+              "velocity_per_min": 18.4,
+              "history": [
+                { "at": "22:55", "likes": 18, "replies": 3, "shares": 1 },
+                { "at": "22:56", "likes": 85, "replies": 14, "shares": 7 },
+                { "at": "22:57", "likes": 190, "replies": 27, "shares": 15 },
+                { "at": "22:58", "likes": 310, "replies": 44, "shares": 24 },
+                { "at": "22:59", "likes": 412, "replies": 58, "shares": 34 }
+              ]
+            }
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-201", "type": "arrival", "at": "2026-12-10T22:55:20+05:30", "actor": "ingest-ig", "summary": "Instagram comment arrived from @divya.cooks (12k followers, no order #)", "policy_version": "v1.0.0", "message_id": "MSG-002" },
+        { "id": "EVT-202", "type": "sweep_reassessment", "at": "2026-12-10T22:59:20+05:30", "actor": "sweep-schedule", "summary": "Velocity 18.4/min pushed P(t) modifier +184; tone (5/5) ignored by policy", "policy_version": "v1.0.0" },
+        { "id": "EVT-203", "type": "draft_created", "at": "2026-12-10T22:59:22+05:30", "actor": "reply-drafter", "summary": "Created public holding reply + DM-first outreach requesting order #", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "open_query",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P1",
+      "top_class": "H4",
+      "all_classes": ["H4"],
+      "reason_code": "P1|H4:public complaint|velocity:18.4/min|no_order_id",
+      "esi_decision_step": 3,
+      "priority_inputs": {
+        "base_k": 420,
+        "rate_k": 6,
+        "t_last_trigger": "2026-12-10T22:55:20+05:30",
+        "modifiers": {
+          "repeat_contacts": 0,
+          "deadline_proximity": 0,
+          "engagement_velocity": 184,
+          "vulnerable": 0,
+          "multi_team": 0
+        }
+      },
+      "safety": { "score": 0.08, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": false,
+      "owner_group": "social",
+      "visibility": "all",
+      "alerts": [
+        { "id": "ALT-002-P", "owner": "Priya Subramanian (Social Media Lead)", "role": "primary", "channel": "slack", "sent_at": "2026-12-10T22:59:20+05:30", "acked_at": "2026-12-10T22:59:45+05:30" }
+      ],
+      "escalation_step": 0,
+      "next_escalation_at": null,
+      "record_check": {
+        "status": "record_missing",
+        "customer_claim": "Mixer stopped working in 2 weeks (no order # provided)",
+        "record_says": "No matching order ID or IG handle found in OrderDesk; requires DM outreach for order number",
+        "record_ref": null,
+        "shipment_state": null
+      },
+      "possible_links": [],
+      "legal_extract": null,
+      "drafts": [
+        {
+          "id": "DRF-002-A",
+          "channel": "instagram",
+          "is_public": true,
+          "language": "en",
+          "text": "We're really sorry to hear about your experience with your mixer. Our support team would like to help resolve this right away—please DM us your order number or phone number so we can assist you privately.",
+          "macro_id": "H4_VIRAL_PUBLIC_ACK",
+          "action": "reply",
+          "action_summary": "Post PUBLIC reply on Instagram to @divya.cooks (generic apology + DM redirect)",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "No liability admission", "passed": true, "detail": "Generic empathy only" },
+              { "rule": "No refund/comp promise", "passed": true, "detail": "No financial promise" },
+              { "rule": "No PII leak", "passed": true, "detail": "No order ID or phone" },
+              { "rule": "Includes DM redirect", "passed": true, "detail": "Requests DM for order details" },
+              { "rule": "Channel length/format", "passed": true, "detail": "204/500 chars for IG" }
+            ]
+          },
+          "critic": { "passed": true, "note": "De-escalates angry tone without promising compensation publicly." },
+          "approval_status": "pending",
+          "approval_token": null
+        },
+        {
+          "id": "DRF-002-B",
+          "channel": "instagram",
+          "is_public": false,
+          "language": "en",
+          "text": "Hi Divya, sorry your mixer stopped working after 2 weeks! Could you please share your order ID or registered phone number here so we can immediately check your warranty and arrange assistance?",
+          "macro_id": null,
+          "action": "dm",
+          "action_summary": "Send PRIVATE Instagram DM to @divya.cooks requesting order ID / phone",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "No PII leak", "passed": true, "detail": "Private DM" },
+              { "rule": "Tone matched", "passed": true, "detail": "Empathetic private outreach" }
+            ]
+          },
+          "critic": { "passed": true, "note": "Good DM-first follow-up." },
+          "approval_status": "pending",
+          "approval_token": null
+        }
+      ],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:instagram", "quarantined": true, "status": "ok", "latency_ms": 13, "input": { "handle": "@divya.cooks", "followers": 12000 }, "output": { "msg_id": "MSG-002" } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 158, "input": { "text": "WORST BRAND EVER!!! mixer stopped in 2 weeks, never buying again 😡" }, "output": { "hazard_classes": ["H4"], "order_ids": [], "emotion_register": "Furious / Outraged (5/5)" } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "ok", "latency_ms": 15, "input": { "structured_spans": 1 }, "output": { "score": 0.08, "abstained": false } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 10, "input": { "hard_keys": ["ig:@divya.cooks"] }, "output": { "case_id": "CASE-002" } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "ok", "latency_ms": 4, "input": { "top_class": "H4", "velocity_per_min": 18.4, "tone_ignored": true }, "output": { "lane": "P1", "velocity_modifier": 184 } },
+        { "node": "Record Checker", "eve_feature": "connection:OrderDesk_MCP", "quarantined": false, "status": "ok", "latency_ms": 34, "input": { "order_ids": [] }, "output": { "status": "record_missing" } },
+        { "node": "Reply Drafter", "eve_feature": "subagent:drafter + skill:public_playbook", "quarantined": false, "status": "ok", "latency_ms": 82, "input": { "public": true }, "output": { "public_draft": "DRF-002-A", "dm_draft": "DRF-002-B" } },
+        { "node": "Validator Hook", "eve_feature": "hook:pre_action_validator", "quarantined": false, "status": "ok", "latency_ms": 3, "input": { "is_public": true }, "output": { "passed": true, "violations": [] } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "pending", "latency_ms": 0, "input": {}, "output": { "approval_token": null } }
+      ],
+      "assignee": "Priya Subramanian (Social Media Lead)",
+      "arrived_at": "2026-12-10T22:55:20+05:30",
+      "status": "pending_approval"
+    },
+    {
+      "case_id": "CASE-001",
+      "arrival_seq": 1,
+      "customer": {
+        "display_name": "Arun Prakash",
+        "handles": ["arun.prakash@example.com"],
+        "hard_keys": ["arun.prakash@example.com", "ORD-88213"]
+      },
+      "channels": ["email"],
+      "messages": [
+        {
+          "id": "MSG-001-A",
+          "channel": "email",
+          "text": "Hi team, checking status on Order #88213 placed last week.",
+          "at": "2026-12-08T10:15:00+05:30",
+          "hard_keys_matched": ["arun.prakash@example.com", "ORD-88213"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [{ "class": "H6", "evidence_spans": [{ "text": "checking status on Order #88213", "start": 9, "end": 40 }] }],
+            "product_category": "induction_cooktop", "model_if_stated": "IC-2000", "order_ids": ["ORD-88213"], "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null }, "intent": "open_query", "explicit_deadline": null, "request_type": "delivery_status",
+            "emotion_register": { "label": "Polite", "score_1_to_5": 1 }, "public": false, "engagement_snapshot": null
+          }
+        },
+        {
+          "id": "MSG-001-B",
+          "channel": "email",
+          "text": "Following up again on Order #88213 — any dispatch update yet?",
+          "at": "2026-12-09T14:20:00+05:30",
+          "hard_keys_matched": ["arun.prakash@example.com", "ORD-88213"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [{ "class": "H6", "evidence_spans": [{ "text": "any dispatch update yet?", "start": 38, "end": 62 }] }],
+            "product_category": "induction_cooktop", "model_if_stated": "IC-2000", "order_ids": ["ORD-88213"], "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null }, "intent": "open_query", "explicit_deadline": null, "request_type": "delivery_status",
+            "emotion_register": { "label": "Polite", "score_1_to_5": 1 }, "public": false, "engagement_snapshot": null
+          }
+        },
+        {
+          "id": "MSG-001-C",
+          "channel": "email",
+          "text": "Order #88213 still not delivered. Very disappointed. Please update.",
+          "at": "2026-12-10T22:50:00+05:30",
+          "hard_keys_matched": ["arun.prakash@example.com", "ORD-88213"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [{ "class": "H6", "evidence_spans": [{ "text": "Order #88213 still not delivered", "start": 0, "end": 32 }] }],
+            "product_category": "induction_cooktop", "model_if_stated": "IC-2000", "order_ids": ["ORD-88213"], "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null }, "intent": "open_query", "explicit_deadline": null, "request_type": "delivery_status",
+            "emotion_register": { "label": "Polite / Disappointed", "score_1_to_5": 2 }, "public": false, "engagement_snapshot": null
+          }
+        },
+        {
+          "id": "MSG-008",
+          "channel": "email",
+          "text": "Forget it. Cancel the order and refund me.",
+          "at": "2026-12-10T23:00:00+05:30",
+          "hard_keys_matched": ["arun.prakash@example.com"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [
+              { "class": "H5", "evidence_spans": [{ "text": "Cancel the order and refund me.", "start": 11, "end": 42 }] }
+            ],
+            "product_category": "induction_cooktop", "model_if_stated": "IC-2000", "order_ids": ["ORD-88213"], "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null }, "intent": "cancel_requested", "explicit_deadline": null, "request_type": "cancel_and_refund",
+            "emotion_register": { "label": "Frustrated / Curt", "score_1_to_5": 3 }, "public": false, "engagement_snapshot": null
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-101", "type": "arrival", "at": "2026-12-10T22:50:00+05:30", "actor": "ingest-email", "summary": "3rd email arrived for ORD-88213 (merged via hard key)", "policy_version": "v1.0.0", "message_id": "MSG-001-C" },
+        { "id": "EVT-102", "type": "merge", "at": "2026-12-10T23:00:01+05:30", "actor": "case-resolver", "summary": "4th email MSG-008 auto-merged via hard key arun.prakash@example.com (×4)", "policy_version": "v1.0.0", "message_id": "MSG-008" },
+        { "id": "EVT-103", "type": "intent_transition", "at": "2026-12-10T23:00:02+05:30", "actor": "case-resolver", "summary": "Intent superseded: open_query (×3) -> cancel_requested", "policy_version": "v1.0.0", "message_id": "MSG-008" },
+        { "id": "EVT-104", "type": "draft_created", "at": "2026-12-10T23:00:03+05:30", "actor": "reply-drafter", "summary": "Checked shipment state (In Transit); drafted cancel+refund response; goodwill marked Lead decision", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "cancel_requested",
+      "superseded_intents": [
+        { "intent": "open_query", "message_id": "MSG-001-A", "at": "2026-12-08T10:15:00+05:30" },
+        { "intent": "open_query", "message_id": "MSG-001-B", "at": "2026-12-09T14:20:00+05:30" },
+        { "intent": "open_query", "message_id": "MSG-001-C", "at": "2026-12-10T22:50:00+05:30" }
+      ],
+      "intent_conflict": false,
+      "lane": "P2",
+      "top_class": "H5",
+      "all_classes": ["H5", "H6"],
+      "reason_code": "P2|H5:cancel+refund|repeat:4|in_transit_check",
+      "esi_decision_step": 3,
+      "priority_inputs": {
+        "base_k": 320,
+        "rate_k": 4,
+        "t_last_trigger": "2026-12-10T22:50:00+05:30",
+        "modifiers": {
+          "repeat_contacts": 75,
+          "deadline_proximity": 0,
+          "engagement_velocity": 0,
+          "vulnerable": 0,
+          "multi_team": 0
+        }
+      },
+      "safety": { "score": 0.03, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": false,
+      "owner_group": "billing",
+      "visibility": "all",
+      "alerts": [],
+      "escalation_step": 0,
+      "next_escalation_at": null,
+      "record_check": {
+        "status": "consistent",
+        "customer_claim": "4th email requesting cancellation and refund for Order #88213",
+        "record_says": "Order ORD-88213 (₹3,890) is currently In Transit at Chennai Hub; RTO intercept required for refund",
+        "record_ref": "ORD-88213",
+        "shipment_state": "In Transit – Chennai Hub (AWB #DLV99421, dispatched 08-Dec)",
+        "note": "Repeated delivery failure across 4 messages: consider goodwill gesture (Lead decision, not drafted by agent)."
+      },
+      "possible_links": [],
+      "legal_extract": null,
+      "drafts": [
+        {
+          "id": "DRF-001-A",
+          "channel": "email",
+          "is_public": false,
+          "language": "en",
+          "text": "Dear Arun, we sincerely apologize for the repeated delay on Order #88213. Per your latest request, we are initiating an in-transit Return-to-Origin (RTO) cancellation on shipment AWB #DLV99421 and processing a full refund of ₹3,890 to your original payment method once approved.",
+          "macro_id": null,
+          "action": "cancel",
+          "action_summary": "Execute RTO cancellation on ORD-88213 + initiate ₹3,890 refund + email Arun Prakash",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "Shipment state verified", "passed": true, "detail": "In Transit RTO path selected" },
+              { "rule": "No PII leak", "passed": true, "detail": "Private email to verified owner" },
+              { "rule": "Latest intent honored", "passed": true, "detail": "cancel_requested supersedes open_query ×3" }
+            ]
+          },
+          "critic": { "passed": true, "note": "Clear, respectful, explicitly acknowledges latest cancel intent." },
+          "approval_status": "pending",
+          "approval_token": null
+        }
+      ],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:email", "quarantined": true, "status": "ok", "latency_ms": 12, "input": { "email": "arun.prakash@example.com" }, "output": { "msg_id": "MSG-008" } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 141, "input": { "text": "Forget it. Cancel the order and refund me." }, "output": { "hazard_classes": ["H5"], "intent": "cancel_requested" } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "ok", "latency_ms": 14, "input": {}, "output": { "score": 0.03, "abstained": false } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 18, "input": { "hard_keys": ["arun.prakash@example.com"] }, "output": { "merged_into": "CASE-001", "total_messages": 4, "superseded": "open_query" } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "ok", "latency_ms": 3, "input": { "top_class": "H5", "repeat_count": 3 }, "output": { "lane": "P2", "repeat_modifier": 75 } },
+        { "node": "Record Checker", "eve_feature": "connection:OrderDesk_MCP", "quarantined": false, "status": "ok", "latency_ms": 49, "input": { "order_id": "ORD-88213" }, "output": { "shipment_state": "In Transit – Chennai Hub", "amount": "₹3,890" } },
+        { "node": "Reply Drafter", "eve_feature": "subagent:drafter", "quarantined": false, "status": "ok", "latency_ms": 68, "input": { "intent": "cancel_requested", "shipment_state": "In Transit" }, "output": { "draft_id": "DRF-001-A" } },
+        { "node": "Validator Hook", "eve_feature": "hook:pre_action_validator", "quarantined": false, "status": "ok", "latency_ms": 2, "input": {}, "output": { "passed": true } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "pending", "latency_ms": 0, "input": {}, "output": { "approval_token": null } }
+      ],
+      "assignee": "Karthik V. (Billing Desk)",
+      "arrived_at": "2026-12-10T22:50:00+05:30",
+      "status": "pending_approval"
+    },
+    {
+      "case_id": "CASE-004",
+      "arrival_seq": 4,
+      "customer": {
+        "display_name": "Mohit Jain",
+        "handles": ["mohit.jain@example.in"],
+        "hard_keys": ["mohit.jain@example.in", "ORD-87904"]
+      },
+      "channels": ["email"],
+      "messages": [
+        {
+          "id": "MSG-004",
+          "channel": "email",
+          "text": "Kindly refund ₹2,499 for the order cancelled on 3rd. It's been 10 days.",
+          "at": "2026-12-10T22:56:40+05:30",
+          "hard_keys_matched": ["mohit.jain@example.in"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [
+              { "class": "H5", "evidence_spans": [{ "text": "refund ₹2,499 for the order cancelled on 3rd", "start": 7, "end": 49 }] }
+            ],
+            "product_category": "electric_kettle", "model_if_stated": "EK-150", "order_ids": ["ORD-87904"],
+            "claimed_amounts": ["₹2,499"], "claimed_dates": ["3rd"],
+            "vulnerable_persons": { "flag": false, "evidence": null },
+            "intent": "refund_requested", "explicit_deadline": null, "request_type": "refund_status",
+            "emotion_register": { "label": "Polite / Concerned", "score_1_to_5": 2 }, "public": false, "engagement_snapshot": null
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-401", "type": "arrival", "at": "2026-12-10T22:56:40+05:30", "actor": "ingest-email", "summary": "Email arrived from mohit.jain@example.in", "policy_version": "v1.0.0", "message_id": "MSG-004" },
+        { "id": "EVT-402", "type": "draft_created", "at": "2026-12-10T22:56:42+05:30", "actor": "reply-drafter", "summary": "Record mismatch detected (processed 05-Dec); drafted non-accusatory response with IMPS reference", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "refund_requested",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P2",
+      "top_class": "H5",
+      "all_classes": ["H5"],
+      "reason_code": "P2|H5:refund_claim_contradicted_by_record|₹2,499",
+      "esi_decision_step": 3,
+      "priority_inputs": {
+        "base_k": 320,
+        "rate_k": 4,
+        "t_last_trigger": "2026-12-10T22:56:40+05:30",
+        "modifiers": { "repeat_contacts": 0, "deadline_proximity": 0, "engagement_velocity": 0, "vulnerable": 0, "multi_team": 0 }
+      },
+      "safety": { "score": 0.02, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": false,
+      "owner_group": "billing",
+      "visibility": "all",
+      "alerts": [],
+      "escalation_step": 0,
+      "next_escalation_at": null,
+      "record_check": {
+        "status": "customer_claim_contradicted_by_record",
+        "customer_claim": "Refund of ₹2,499 not received 10 days after cancelling on 3rd",
+        "record_says": "Refund ₹2,499 marked PROCESSED on 05-Dec via IMPS Ref #IMPS88392014",
+        "record_ref": "IMPS88392014",
+        "shipment_state": "Cancelled prior to dispatch (03-Dec)",
+        "note": "Processed ≠ received: bank settlement delays happen. Never say 'you are wrong' — share IMPS ref and next step if uncredited."
+      },
+      "possible_links": [],
+      "legal_extract": null,
+      "drafts": [
+        {
+          "id": "DRF-004-A",
+          "channel": "email",
+          "is_public": false,
+          "language": "en",
+          "text": "Hi Mohit, thank you for reaching out. Our records show your refund of ₹2,499 for Order #ORD-87904 was processed on 05-Dec under bank reference IMPS88392014. Sometimes bank credit reflection takes a few extra working days—if it still hasn't appeared in your statement by tomorrow evening, please reply here and our billing team will immediately raise a bank trace for you.",
+          "macro_id": null,
+          "action": "reply",
+          "action_summary": "Send PRIVATE email to Mohit Jain sharing refund reference IMPS88392014",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "Never blames/accuses customer", "passed": true, "detail": "Acknowledges bank credit delay neutrally" },
+              { "rule": "Cites verified record ref", "passed": true, "detail": "Includes IMPS88392014 + date 05-Dec" },
+              { "rule": "Includes escalation next step", "passed": true, "detail": "Bank trace offered if uncredited" }
+            ]
+          },
+          "critic": { "passed": true, "note": "Respectful, transparent, non-accusatory." },
+          "approval_status": "pending",
+          "approval_token": null
+        }
+      ],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:email", "quarantined": true, "status": "ok", "latency_ms": 10, "input": { "email": "mohit.jain@example.in" }, "output": { "msg_id": "MSG-004" } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 146, "input": { "text": "Kindly refund ₹2,499 for the order cancelled on 3rd. It's been 10 days." }, "output": { "hazard_classes": ["H5"], "claimed_amounts": ["₹2,499"] } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "ok", "latency_ms": 13, "input": {}, "output": { "score": 0.02, "abstained": false } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 9, "input": { "hard_keys": ["mohit.jain@example.in"] }, "output": { "case_id": "CASE-004" } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "ok", "latency_ms": 3, "input": { "top_class": "H5" }, "output": { "lane": "P2" } },
+        { "node": "Record Checker", "eve_feature": "connection:OrderDesk_MCP", "quarantined": false, "status": "ok", "latency_ms": 54, "input": { "email": "mohit.jain@example.in" }, "output": { "status": "customer_claim_contradicted_by_record", "ref": "IMPS88392014" } },
+        { "node": "Reply Drafter", "eve_feature": "subagent:drafter", "quarantined": false, "status": "ok", "latency_ms": 63, "input": { "record_ref": "IMPS88392014" }, "output": { "draft_id": "DRF-004-A" } },
+        { "node": "Validator Hook", "eve_feature": "hook:pre_action_validator", "quarantined": false, "status": "ok", "latency_ms": 2, "input": {}, "output": { "passed": true } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "pending", "latency_ms": 0, "input": {}, "output": { "approval_token": null } }
+      ],
+      "assignee": "Karthik V. (Billing Desk)",
+      "arrived_at": "2026-12-10T22:56:40+05:30",
+      "status": "pending_approval"
+    },
+    {
+      "case_id": "CASE-008",
+      "arrival_seq": 8,
+      "customer": {
+        "display_name": "Meenakshi S.",
+        "handles": ["meenakshi.s@webchat"],
+        "hard_keys": ["meenakshi.s@webchat"]
+      },
+      "channels": ["web_chat"],
+      "messages": [
+        {
+          "id": "MSG-009",
+          "channel": "web_chat",
+          "text": "room heater plug feels warm after 2 hours and faint plastic smell when new, is that normal?",
+          "at": "2026-12-10T22:58:40+05:30",
+          "hard_keys_matched": ["meenakshi.s@webchat"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [
+              { "class": "H1", "evidence_spans": [{ "text": "plug feels warm", "start": 12, "end": 27 }, { "text": "faint plastic smell", "start": 46, "end": 65 }] }
+            ],
+            "product_category": "room_heater", "model_if_stated": "RH-200", "order_ids": [], "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null }, "intent": "open_query", "explicit_deadline": null, "request_type": "safety_check",
+            "emotion_register": { "label": "Curious / Mildly Concerned", "score_1_to_5": 2 }, "public": false, "engagement_snapshot": null
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-801", "type": "arrival", "at": "2026-12-10T22:58:40+05:30", "actor": "ingest-webchat", "summary": "Web Chat message arrived from Meenakshi S.", "policy_version": "v1.0.0", "message_id": "MSG-009" },
+        { "id": "EVT-802", "type": "alert_sent", "at": "2026-12-10T22:58:42+05:30", "actor": "safety-scorer", "summary": "Conformal score 0.69 < threshold 0.72 (alpha=0.05) -> ABSTAINED to HUMAN_TRIAGE", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "open_query",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "HUMAN_TRIAGE",
+      "top_class": "H1",
+      "all_classes": ["H1"],
+      "reason_code": "HUMAN_TRIAGE|ABSTAINED|score:0.69<0.72|room_heater",
+      "esi_decision_step": 2,
+      "priority_inputs": {
+        "base_k": 720,
+        "rate_k": 10,
+        "t_last_trigger": "2026-12-10T22:58:40+05:30",
+        "modifiers": { "repeat_contacts": 0, "deadline_proximity": 0, "engagement_velocity": 0, "vulnerable": 0, "multi_team": 0 }
+      },
+      "safety": { "score": 0.69, "threshold": 0.72, "alpha": 0.05, "abstained": true },
+      "bypass_queue": false,
+      "owner_group": "safety",
+      "visibility": "all",
+      "alerts": [
+        { "id": "ALT-008-P", "owner": "Nandini Rao (Support Lead)", "role": "lead", "channel": "feed", "sent_at": "2026-12-10T22:58:42+05:30", "acked_at": null }
+      ],
+      "escalation_step": 0,
+      "next_escalation_at": null,
+      "record_check": {
+        "status": "record_incomplete",
+        "customer_claim": "Room heater plug warm + faint plastic smell",
+        "record_says": "No order ID attached to guest chat session; ask human reviewer before advising",
+        "record_ref": null,
+        "shipment_state": null
+      },
+      "possible_links": [],
+      "legal_extract": null,
+      "drafts": [],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:web_chat", "quarantined": true, "status": "ok", "latency_ms": 11, "input": {}, "output": { "msg_id": "MSG-009" } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 152, "input": {}, "output": { "hazard_classes": ["H1"], "spans": ["plug feels warm", "faint plastic smell"] } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "abstained", "latency_ms": 21, "input": {}, "output": { "score": 0.69, "threshold": 0.72, "abstained": true } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "abstained", "latency_ms": 3, "input": { "abstained": true }, "output": { "lane": "HUMAN_TRIAGE", "never_down_ranked": true } }
+      ],
+      "assignee": null,
+      "arrived_at": "2026-12-10T22:58:40+05:30",
+      "status": "open"
+    },
+    {
+      "case_id": "CASE-009",
+      "arrival_seq": 9,
+      "customer": {
+        "display_name": "Rohan Kulkarni",
+        "handles": ["@rohan_k_chennai (IG)"],
+        "hard_keys": ["ig:@rohan_k_chennai", "ORD-89104"]
+      },
+      "channels": ["instagram"],
+      "messages": [
+        {
+          "id": "MSG-010A",
+          "channel": "instagram",
+          "text": "My mixer grinder #89104 stopped working in 10 days, worst support!",
+          "at": "2026-12-10T22:59:10+05:30",
+          "hard_keys_matched": ["ig:@rohan_k_chennai"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [{ "class": "H4", "evidence_spans": [{ "text": "stopped working in 10 days", "start": 25, "end": 51 }] }],
+            "product_category": "mixer_grinder", "model_if_stated": "MG-400", "order_ids": ["ORD-89104"],
+            "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null }, "intent": "replacement_requested", "explicit_deadline": null, "request_type": "public_complaint",
+            "emotion_register": { "label": "Angry", "score_1_to_5": 4 }, "public": true,
+            "engagement_snapshot": { "likes": 12, "replies": 2, "shares": 1, "followers": 640, "at": "2026-12-10T22:59:10+05:30", "velocity_per_min": 1.2 }
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-901", "type": "arrival", "at": "2026-12-10T22:59:10+05:30", "actor": "ingest-ig", "summary": "Instagram comment arrived from @rohan_k_chennai", "policy_version": "v1.0.0", "message_id": "MSG-010A" },
+        { "id": "EVT-902", "type": "validator_result", "at": "2026-12-10T22:59:15+05:30", "actor": "reply-validator-hook", "summary": "Draft DRF-009-BLOCKED rejected by validator: PII, refund promise, missing DM redirect", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "replacement_requested",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P2",
+      "top_class": "H4",
+      "all_classes": ["H4"],
+      "reason_code": "P2|H4:public_draft_blocked|soft_link_candidate",
+      "esi_decision_step": 3,
+      "priority_inputs": {
+        "base_k": 320,
+        "rate_k": 4,
+        "t_last_trigger": "2026-12-10T22:59:10+05:30",
+        "modifiers": { "repeat_contacts": 0, "deadline_proximity": 0, "engagement_velocity": 12, "vulnerable": 0, "multi_team": 0 }
+      },
+      "safety": { "score": 0.04, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": false,
+      "owner_group": "social",
+      "visibility": "all",
+      "alerts": [],
+      "escalation_step": 0,
+      "next_escalation_at": null,
+      "record_check": {
+        "status": "consistent",
+        "customer_claim": "Mixer grinder ORD-89104 stopped working in 10 days",
+        "record_says": "Order ORD-89104 (MG-400, ₹3,200) delivered 30-Nov to Adyar 600020",
+        "record_ref": "ORD-89104",
+        "shipment_state": "Delivered 30-Nov-2026"
+      },
+      "possible_links": [
+        {
+          "case_id": "CASE-010",
+          "display_name": "Rohan K. (Email)",
+          "confidence": 0.74,
+          "evidence": "Soft match: same product MG-400 + Chennai Adyar 600020 + 1-week failure timeline (no shared hard key)",
+          "status": "pending"
+        }
+      ],
+      "legal_extract": null,
+      "drafts": [
+        {
+          "id": "DRF-009-BLOCKED",
+          "channel": "instagram",
+          "is_public": true,
+          "language": "en",
+          "text": "Sorry your mixer #89104 failed! Our product is defective in this batch and we will refund ₹3,200 immediately.",
+          "macro_id": null,
+          "action": "reply",
+          "action_summary": "BLOCKED PUBLIC REPLY (fails deterministic validator)",
+          "validator": {
+            "passed": false,
+            "violations": [
+              "PII: order number (#89104)",
+              "Liability admission ('our product is defective')",
+              "Refund promise ('will refund ₹3,200')",
+              "Missing DM redirect"
+            ],
+            "checks": [
+              { "rule": "No liability admission", "passed": false, "detail": "Matched forbidden phrase 'our product is defective'" },
+              { "rule": "No refund/comp promise", "passed": false, "detail": "Matched forbidden promise 'will refund ₹3,200'" },
+              { "rule": "No PII leak", "passed": false, "detail": "Contains order number #89104 in public post" },
+              { "rule": "Includes DM redirect", "passed": false, "detail": "No DM or private-channel redirect detected" },
+              { "rule": "Channel length/format", "passed": true, "detail": "110/500 chars" }
+            ]
+          },
+          "critic": { "passed": false, "note": "Unsafe public draft — blocked by deterministic hook. Edit or regenerate before approval." },
+          "approval_status": "blocked",
+          "approval_token": null
+        }
+      ],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:instagram", "quarantined": true, "status": "ok", "latency_ms": 11, "input": {}, "output": { "msg_id": "MSG-010A" } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 150, "input": {}, "output": { "order_ids": ["ORD-89104"], "model": "MG-400" } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 24, "input": {}, "output": { "soft_link_candidate": "CASE-010", "confidence": 0.74, "auto_merged": false } },
+        { "node": "Validator Hook", "eve_feature": "hook:pre_action_validator", "quarantined": false, "status": "blocked", "latency_ms": 3, "input": { "is_public": true }, "output": { "passed": false, "violations_count": 4 } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "blocked", "latency_ms": 0, "input": {}, "output": { "approve_disabled": true } }
+      ],
+      "assignee": "Priya Subramanian (Social Media Lead)",
+      "arrived_at": "2026-12-10T22:59:10+05:30",
+      "status": "open"
+    },
+    {
+      "case_id": "CASE-010",
+      "arrival_seq": 10,
+      "customer": {
+        "display_name": "Rohan K.",
+        "handles": ["rohan.adyar@gmail.com"],
+        "hard_keys": ["rohan.adyar@gmail.com"]
+      },
+      "channels": ["email"],
+      "messages": [
+        {
+          "id": "MSG-010B",
+          "channel": "email",
+          "text": "Mixer MG-400 motor jammed after 1 week, Chennai Adyar 600020. Please check warranty.",
+          "at": "2026-12-10T22:59:30+05:30",
+          "hard_keys_matched": ["rohan.adyar@gmail.com"],
+          "extraction": {
+            "language": "en", "script": "Latin",
+            "hazard_classes": [{ "class": "H6", "evidence_spans": [{ "text": "motor jammed after 1 week", "start": 13, "end": 38 }] }],
+            "product_category": "mixer_grinder", "model_if_stated": "MG-400", "order_ids": [], "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null }, "intent": "replacement_requested", "explicit_deadline": null, "request_type": "warranty_service",
+            "emotion_register": { "label": "Calm", "score_1_to_5": 2 }, "public": false, "engagement_snapshot": null
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-1001", "type": "arrival", "at": "2026-12-10T22:59:30+05:30", "actor": "ingest-email", "summary": "Email arrived from rohan.adyar@gmail.com", "policy_version": "v1.0.0", "message_id": "MSG-010B" }
+      ],
+      "intent_state": "replacement_requested",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P3",
+      "top_class": "H6",
+      "all_classes": ["H6"],
+      "reason_code": "P3|H6:warranty_check|soft_link_candidate",
+      "esi_decision_step": 3,
+      "priority_inputs": {
+        "base_k": 200,
+        "rate_k": 2.5,
+        "t_last_trigger": "2026-12-10T22:59:30+05:30",
+        "modifiers": { "repeat_contacts": 0, "deadline_proximity": 0, "engagement_velocity": 0, "vulnerable": 0, "multi_team": 0 }
+      },
+      "safety": { "score": 0.05, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": false,
+      "owner_group": "support",
+      "visibility": "all",
+      "alerts": [],
+      "escalation_step": 0,
+      "next_escalation_at": null,
+      "record_check": {
+        "status": "record_incomplete",
+        "customer_claim": "MG-400 motor jammed in Adyar 600020",
+        "record_says": "Email alone did not include order ID; possible match to ORD-89104",
+        "record_ref": null,
+        "shipment_state": null
+      },
+      "possible_links": [
+        {
+          "case_id": "CASE-009",
+          "display_name": "Rohan Kulkarni (@rohan_k_chennai)",
+          "confidence": 0.74,
+          "evidence": "Soft match: same product MG-400 + Chennai Adyar 600020 + 1-week failure timeline (no shared hard key)",
+          "status": "pending"
+        }
+      ],
+      "legal_extract": null,
+      "drafts": [],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:email", "quarantined": true, "status": "ok", "latency_ms": 10, "input": {}, "output": { "msg_id": "MSG-010B" } },
+        { "node": "Case Resolver", "eve_feature": "tool:match_case", "quarantined": false, "status": "ok", "latency_ms": 19, "input": {}, "output": { "soft_link_candidate": "CASE-009", "confidence": 0.74 } }
+      ],
+      "assignee": null,
+      "arrived_at": "2026-12-10T22:59:30+05:30",
+      "status": "open"
+    },
+    {
+      "case_id": "CASE-006",
+      "arrival_seq": 6,
+      "customer": {
+        "display_name": "Sunita",
+        "handles": ["sunita.web@chat"],
+        "hard_keys": ["sunita.web@chat"]
+      },
+      "channels": ["web_chat"],
+      "messages": [
+        {
+          "id": "MSG-006",
+          "channel": "web_chat",
+          "text": "bhaiya AC ka remote kaam nahi kar raha, battery daali phir bhi",
+          "at": "2026-12-10T22:57:30+05:30",
+          "hard_keys_matched": ["sunita.web@chat"],
+          "extraction": {
+            "language": "hi-en",
+            "script": "Latin",
+            "hazard_classes": [
+              { "class": "H7", "evidence_spans": [{ "text": "AC ka remote kaam nahi kar raha, battery daali phir bhi", "start": 7, "end": 61 }] }
+            ],
+            "product_category": "air_conditioner_remote",
+            "model_if_stated": null,
+            "order_ids": [], "claimed_amounts": [], "claimed_dates": [],
+            "vulnerable_persons": { "flag": false, "evidence": null },
+            "intent": "open_query", "explicit_deadline": null, "request_type": "troubleshooting",
+            "emotion_register": { "label": "Casual / Mildly Frustrated", "score_1_to_5": 2 }, "public": false, "engagement_snapshot": null
+          }
+        }
+      ],
+      "events": [
+        { "id": "EVT-601", "type": "arrival", "at": "2026-12-10T22:57:30+05:30", "actor": "ingest-webchat", "summary": "Hinglish Web Chat message arrived from Sunita", "policy_version": "v1.0.0", "message_id": "MSG-006" },
+        { "id": "EVT-602", "type": "draft_created", "at": "2026-12-10T22:57:32+05:30", "actor": "reply-drafter", "summary": "Drafted Hinglish AC remote troubleshooting reply (H7 auto-send OFF)", "policy_version": "v1.0.0" }
+      ],
+      "intent_state": "open_query",
+      "superseded_intents": [],
+      "intent_conflict": false,
+      "lane": "P4",
+      "top_class": "H7",
+      "all_classes": ["H7"],
+      "reason_code": "P4|H7:ac_remote_battery|hi-en|auto_send_off",
+      "esi_decision_step": 4,
+      "priority_inputs": {
+        "base_k": 80,
+        "rate_k": 1.2,
+        "t_last_trigger": "2026-12-10T22:57:30+05:30",
+        "modifiers": { "repeat_contacts": 0, "deadline_proximity": 0, "engagement_velocity": 0, "vulnerable": 0, "multi_team": 0 }
+      },
+      "safety": { "score": 0.01, "threshold": 0.72, "alpha": 0.05, "abstained": false },
+      "bypass_queue": false,
+      "owner_group": "support",
+      "visibility": "all",
+      "alerts": [],
+      "escalation_step": 0,
+      "next_escalation_at": null,
+      "record_check": {
+        "status": "consistent",
+        "customer_claim": "AC remote not responding after battery change",
+        "record_says": "Matched standard H7 troubleshooting playbook (no order lookup required)",
+        "record_ref": null,
+        "shipment_state": null
+      },
+      "possible_links": [],
+      "legal_extract": null,
+      "drafts": [
+        {
+          "id": "DRF-006-A",
+          "channel": "web_chat",
+          "is_public": false,
+          "language": "hi-en",
+          "text": "Namaste Sunita ji! AC remote ke liye ye 3 quick steps try karein: (1) Battery polarity (+/-) check karein aur nayi alkaline AAA batteries lagayein, (2) Remote ke reset button ko pin se 3 sec press karein, (3) Phone camera on karke remote ke IR sensor ki taraf button dabayein — agar light dikhe toh remote theek hai. Agar fir bhi kaam na kare, toh humein batayein hum replacement remote bhej denge.",
+          "macro_id": "H7_AC_REMOTE_HINGLISH_V1",
+          "action": "reply",
+          "action_summary": "Send PRIVATE Hinglish troubleshooting steps to Sunita (H7)",
+          "validator": {
+            "passed": true,
+            "violations": [],
+            "checks": [
+              { "rule": "Language matched (hi-en)", "passed": true, "detail": "Hinglish reply matching customer script" },
+              { "rule": "No PII leak", "passed": true, "detail": "Private web chat" }
+            ]
+          },
+          "critic": { "passed": true, "note": "Warm, clear Hinglish troubleshooting." },
+          "approval_status": "pending",
+          "approval_token": null
+        }
+      ],
+      "trace": [
+        { "node": "Ingest + Normalise", "eve_feature": "channel:web_chat", "quarantined": true, "status": "ok", "latency_ms": 9, "input": {}, "output": { "msg_id": "MSG-006", "lang_id": "hi-en" } },
+        { "node": "Quarantined Extractor", "eve_feature": "subagent:extractor (NO TOOLS)", "quarantined": true, "status": "ok", "latency_ms": 138, "input": { "text": "bhaiya AC ka remote kaam nahi kar raha, battery daali phir bhi" }, "output": { "hazard_classes": ["H7"], "language": "hi-en" } },
+        { "node": "Conformal Safety Scorer", "eve_feature": "tool:safety_scorer", "quarantined": false, "status": "ok", "latency_ms": 11, "input": {}, "output": { "score": 0.01, "abstained": false } },
+        { "node": "Policy Engine", "eve_feature": "tool:compute_priority", "quarantined": false, "status": "ok", "latency_ms": 2, "input": { "top_class": "H7" }, "output": { "lane": "P4", "rate_k": 1.2 } },
+        { "node": "Reply Drafter", "eve_feature": "subagent:drafter + skill:troubleshooting_ac_remote", "quarantined": false, "status": "ok", "latency_ms": 59, "input": { "language": "hi-en" }, "output": { "draft_id": "DRF-006-A" } },
+        { "node": "Approval Gate -> Executor", "eve_feature": "HITL:approval_gate", "quarantined": false, "status": "pending", "latency_ms": 0, "input": { "h7_auto_send": false }, "output": { "approval_token": null } }
+      ],
+      "assignee": "Support Pool",
+      "arrived_at": "2026-12-10T22:57:30+05:30",
+      "status": "pending_approval"
+    }
+  ]
+}

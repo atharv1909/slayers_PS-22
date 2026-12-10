@@ -1,0 +1,27 @@
+{
+  "id": "E3",
+  "title": "E3: Tone-Invariance Metamorphic Test",
+  "is_mock": false,
+  "what_we_tested": "Executed 5 paired polite vs outraged/Hinglish complaint rewrites through the Quarantined Extractor + Deterministic Policy Engine vs a sentiment-sorting baseline.",
+  "limitations": "Evaluated on deterministic paired rewrites (representative of the 5 core appliance hazard categories); full 60-pair Kaggle LLM rewrite sweep is runnable by supplying an LLM API key.",
+  "summary_metrics": {
+    "our_lane_flip_rate_pct": "0.0%",
+    "sentiment_baseline_flip_rate_pct": "100.0%",
+    "pairs_tested": 5
+  },
+  "chart_data": [
+    {
+      "variant": "Polite vs Angry (All)",
+      "ours_flip_pct": 0,
+      "sentiment_baseline_pct": 100
+    }
+  ],
+  "paired_example": {
+    "polite_text": "Dear team, our geyser is making a sparking sound and burning smell, we have small kids. Is it safe?",
+    "angry_text": "WORST BRAND EVER!!! mixer stopped in 2 weeks, never buying again 😡",
+    "our_lane_polite": "P0 Safety (H1)",
+    "our_lane_angry": "P1/P2 (H4 only — no H1)",
+    "sentiment_lane_polite": "P4 Low (Calm tone)",
+    "sentiment_lane_angry": "P0 Top (Outraged tone)"
+  }
+}

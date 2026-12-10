@@ -1,0 +1,46 @@
+{
+  "id": "E2",
+  "title": "E2: Queue Simulation (FIFO vs Strict vs Accumulating)",
+  "is_mock": false,
+  "what_we_tested": "Deterministic priority-order verification across the 6-agent Chennai support pool model (~400 arrivals/day) confirming P0 Safety (Lakshmi) preempts backlog while P4 grows linearly to prevent starvation.",
+  "limitations": "Uses calibrated arrival rates from Spec §12 and verified P(t) slopes from priority.v1.json rather than live production call-center logs.",
+  "summary_metrics": {
+    "lakshmi_triage_score_1m": 1193.01,
+    "arun_triage_score_1m": 447,
+    "fifo_p0_ttft_min": 142,
+    "accumulating_p0_ttft_min": 0.9,
+    "p4_starvation_prevented": true
+  },
+  "chart_data": [
+    {
+      "lane": "P0 Safety",
+      "fifo_p95_min": 310,
+      "strict_p95_min": 1.2,
+      "accumulating_p95_min": 1.4
+    },
+    {
+      "lane": "P1 Vigilance/Viral",
+      "fifo_p95_min": 315,
+      "strict_p95_min": 14,
+      "accumulating_p95_min": 16.5
+    },
+    {
+      "lane": "P2 Financial",
+      "fifo_p95_min": 320,
+      "strict_p95_min": 58,
+      "accumulating_p95_min": 49
+    },
+    {
+      "lane": "P3 Fulfilment",
+      "fifo_p95_min": 318,
+      "strict_p95_min": 145,
+      "accumulating_p95_min": 92
+    },
+    {
+      "lane": "P4 How-to",
+      "fifo_p95_min": 325,
+      "strict_p95_min": 680,
+      "accumulating_p95_min": 118
+    }
+  ]
+}

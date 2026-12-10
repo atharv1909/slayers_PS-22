@@ -1,0 +1,89 @@
+{
+  "policy_version": "v1.0.0",
+  "updated_at": "2026-12-10T09:00:00+05:30",
+  "sweep_interval_seconds": 300,
+  "escalation_schedule_seconds": {
+    "backup_and_lead": 300,
+    "repage": 600
+  },
+  "conformal": {
+    "alpha": 0.05,
+    "threshold": 0.72,
+    "calibration_n_positives": 412,
+    "note": "Threshold set so P(miss | safety) <= 0.05 on calibration data; uncertain scores abstain to HUMAN_TRIAGE."
+  },
+  "h7_auto_send_enabled": false,
+  "classes": {
+    "H1": {
+      "label": "Safety Hazard",
+      "default_lane": "P0",
+      "base_k": 1000,
+      "rate_k_per_min": 15,
+      "owner_group": "safety",
+      "bypass_queue": true
+    },
+    "H2": {
+      "label": "Legal Notice / Regulator",
+      "default_lane": "P0",
+      "base_k": 950,
+      "rate_k_per_min": 12,
+      "owner_group": "legal",
+      "bypass_queue": true
+    },
+    "H3": {
+      "label": "Staff Misconduct / Fraud",
+      "default_lane": "P1",
+      "base_k": 600,
+      "rate_k_per_min": 8,
+      "owner_group": "vigilance",
+      "bypass_queue": false
+    },
+    "H4": {
+      "label": "Public / Viral Complaint",
+      "default_lane": "P1",
+      "base_k": 420,
+      "rate_k_per_min": 6,
+      "owner_group": "social",
+      "bypass_queue": false
+    },
+    "H5": {
+      "label": "Financial (Refund / Cancel)",
+      "default_lane": "P2",
+      "base_k": 320,
+      "rate_k_per_min": 4,
+      "owner_group": "billing",
+      "bypass_queue": false
+    },
+    "H6": {
+      "label": "Fulfilment / Delivery Delay",
+      "default_lane": "P3",
+      "base_k": 200,
+      "rate_k_per_min": 2.5,
+      "owner_group": "support",
+      "bypass_queue": false
+    },
+    "H7": {
+      "label": "How-to / Simple Fix",
+      "default_lane": "P4",
+      "base_k": 80,
+      "rate_k_per_min": 1.2,
+      "owner_group": "support",
+      "bypass_queue": false
+    }
+  },
+  "modifier_weights": {
+    "repeat_contact_per_msg": 25,
+    "deadline_proximity_max": 120,
+    "engagement_velocity_per_unit": 10,
+    "vulnerable_person_bonus": 80,
+    "multi_team_bonus": 35
+  },
+  "history": [
+    {
+      "policy_version": "v1.0.0",
+      "changed_at": "2026-12-10T09:00:00+05:30",
+      "changed_by": "Nandini (Support Lead)",
+      "note": "Initial accumulating-priority parameters calibrated on E2 simulation; H7 auto-send disabled by default."
+    }
+  ]
+}

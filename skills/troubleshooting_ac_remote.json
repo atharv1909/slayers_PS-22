@@ -1,0 +1,15 @@
+{
+  "skill_id": "troubleshooting_ac_remote",
+  "version": "1.0.0",
+  "product_category": "air_conditioner_remote",
+  "hinglish_macro": {
+    "macro_id": "H7_AC_REMOTE_HINGLISH_V1",
+    "language": "hi-en",
+    "steps": [
+      "1. Battery polarity (+/-) check karein — spring side par (-) aur flat side (+) hona chahiye; nayi alkaline AAA batteries try karein.",
+      "2. Remote ke top par small reset hole ko pin se 3 sec press karein ya batteries nikaal kar 1 min baad wapas lagayein.",
+      "3. Phone camera open karke remote ke IR sensor ki taraf point karein aur button dabayein — agar purple/white light dikhe toh remote theek hai (AC receiver check karna hoga).",
+      "4. Agar light nahi dikhti, toh humein batayein—hum replacement remote arrange kar denge."
+    ]
+  }
+}

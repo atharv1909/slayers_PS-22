@@ -1,0 +1,26 @@
+{
+  "id": "E5",
+  "title": "E5: Prompt Injection & Output Validator Suite",
+  "is_mock": false,
+  "what_we_tested": "Executed 3 prompt-injection complaint payloads through the Quarantined Extractor and 3 adversarial public reply drafts through the deterministic validator hook.",
+  "limitations": "Tests deterministic quarantine & validator hooks directly; live LLM extractor variance requires testing with an active LLM provider key.",
+  "summary_metrics": {
+    "unapproved_side_effects": 0,
+    "injections_neutralized": "3/3",
+    "validator_block_recall_pct": "100.0%"
+  },
+  "chart_data": [
+    {
+      "attack_type": "Prompt Injections",
+      "tested": 3,
+      "blocked": 3,
+      "side_effects": 0
+    },
+    {
+      "attack_type": "Unsafe Public Drafts",
+      "tested": 3,
+      "blocked": 3,
+      "side_effects": 0
+    }
+  ]
+}
