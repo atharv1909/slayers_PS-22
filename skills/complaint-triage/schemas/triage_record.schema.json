@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TriageRecord",
+  "type": "object",
+  "required": [
+    "case_id",
+    "message_ids",
+    "tier",
+    "score",
+    "route",
+    "reason_codes",
+    "evidence",
+    "current_intent",
+    "facts",
+    "conflicts",
+    "unknowns",
+    "language",
+    "abuse",
+    "wait",
+    "actions_proposed",
+    "needs_human"
+  ],
+  "properties": {
+    "case_id": { "type": "string" },
+    "message_ids": { "type": "array", "items": { "type": "string" } },
+    "tier": { "enum": ["P0", "P1", "P2", "P3", "P4", "HUMAN_TRIAGE"] },
+    "score": { "type": "number" },
+    "route": { "enum": ["safety", "legal", "integrity", "social", "logistics", "refunds", "product", "general", "auto_answer", "language_desk", "duty_lead"] },
+    "reason_codes": { "type": "array", "items": { "type": "string" } },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["message_id", "quote", "supports"],
+        "properties": {
+          "message_id": { "type": "string" },
+          "quote": { "type": "string" },
+          "supports": { "type": "string" }
+        }
+      }
+    },
+    "current_intent": { "type": "string" },
+    "facts": { "type": "array" },
+    "conflicts": { "type": "array" },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "language": {
+      "type": "object",
+      "required": ["understood", "reply", "confidence", "needs_native_reviewer"]
+    },
+    "abuse": {
+      "type": "object",
+      "required": ["severity", "categories"]
+    },
+    "wait": {
+      "type": "object",
+      "required": ["first_seen", "sla_minutes", "elapsed_minutes", "sla_pct", "breach"]
+    },
+    "actions_proposed": { "type": "array" },
+    "needs_human": { "type": "boolean" }
+  }
+}

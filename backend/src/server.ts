@@ -3,7 +3,8 @@ import cors from "cors";
 import express, { type NextFunction, type Request, type Response } from "express";
 import { z } from "zod";
 import { createStore } from "./db.js";
-import { processIncomingComplaint } from "./pipeline.js";
+import { buildTriageRecord, processIncomingComplaint } from "./pipeline.js";
+import { computePriority } from "./priority.js";
 import { enforceApprovalGateHook, validateDraftHook } from "./validator.js";
 import { evaluateSignalsOnCases } from "./signals.js";
 import { HazardClassSchema, PriorityConfigSchema } from "./contract.js";
@@ -36,6 +37,11 @@ const IngestBodySchema = z.object({
   order_ids: z.array(z.string().trim().max(40)).max(10).optional(),
   followers: z.number().int().nonnegative().max(100_000_000).optional(),
   velocity_per_min: z.number().nonnegative().max(100_000).optional(),
+  attachments: z
+    .array(z.object({ name: z.string().trim().min(1).max(200), type: z.string().optional() }))
+    .max(10)
+    .optional(),
+  crm_language_profile: z.string().trim().max(20).optional(),
 });
 
 const LinkDecisionSchema = z.enum(["accept", "reject"]);
@@ -159,6 +165,44 @@ export function createTriageServer(dbPath?: string) {
       return;
     }
     res.json(c);
+  });
+
+  app.get("/cases/:id/triage-record", (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    const c = store.getCase(req.params.id);
+    if (!c) {
+      res.status(404).json({ error: "Case not found" });
+      return;
+    }
+    res.json(buildTriageRecord(c, store.getConfig()));
+  });
+
+  app.get("/digest", (_req, res) => {
+    const cases = store.getCases();
+    const cfg = store.getConfig();
+    const nowMs = Date.now();
+    const byLane: Record<string, number> = { P0: 0, P1: 0, P2: 0, P3: 0, P4: 0, HUMAN_TRIAGE: 0 };
+    const byChannel: Record<string, number> = {};
+    const breaching: string[] = [];
+    const needsLangDesk: string[] = [];
+
+    for (const c of cases) {
+      byLane[c.lane] = (byLane[c.lane] ?? 0) + 1;
+      for (const ch of c.channels) byChannel[ch] = (byChannel[ch] ?? 0) + 1;
+      const p = computePriority(c, cfg, nowMs);
+      if (p.breach) breaching.push(c.case_id);
+      if (c.needs_native_reviewer) needsLangDesk.push(c.case_id);
+    }
+
+    res.json({
+      generated_at: new Date(nowMs).toISOString(),
+      total_cases: cases.length,
+      by_lane: byLane,
+      by_channel: byChannel,
+      breaching_case_ids: breaching,
+      language_desk_case_ids: needsLangDesk,
+      active_signals: evaluateSignalsOnCases(cases, store.getSignals()).filter((s) => s.alert_active),
+    });
   });
 
   app.post("/cases/reset-gold", (_req, res) => {
@@ -293,8 +337,12 @@ export function createTriageServer(dbPath?: string) {
       res.status(404).json({ error: "Case not found" });
       return;
     }
-    if (c.top_class === "H2") {
+    if (c.top_class === "H2" || c.legal_hold) {
       res.status(403).json({ error: "H2 Legal policy forbids automated or agent replies." });
+      return;
+    }
+    if (c.welfare_human_only) {
+      res.status(403).json({ error: "Welfare human-only case forbids automated replies." });
       return;
     }
     const targetDraft = c.drafts.find((d) => d.id === req.params.draftId);
@@ -343,8 +391,12 @@ export function createTriageServer(dbPath?: string) {
       res.status(404).json({ error: "Case not found" });
       return;
     }
-    if (c.top_class === "H2") {
+    if (c.top_class === "H2" || c.legal_hold) {
       res.status(403).json({ error: "H2 Legal policy forbids automated or agent replies." });
+      return;
+    }
+    if (c.welfare_human_only) {
+      res.status(403).json({ error: "Welfare human-only case forbids automated replies." });
       return;
     }
     const draft = c.drafts.find((d) => d.id === req.params.draftId);
@@ -368,7 +420,10 @@ export function createTriageServer(dbPath?: string) {
 
     const candidateDraft = { ...draft, text: finalText, validator };
     const token = `TOK-${crypto.randomBytes(6).toString("hex").toUpperCase()}`;
-    const gate = enforceApprovalGateHook(candidateDraft, token);
+    const gate = enforceApprovalGateHook(candidateDraft, token, {
+      legal_hold: Boolean(c.legal_hold),
+      welfare_human_only: Boolean(c.welfare_human_only),
+    });
     if (!gate.allowed) {
       res.status(400).json({ error: gate.reason, violations: validator.violations });
       return;
@@ -546,6 +601,12 @@ export function createTriageServer(dbPath?: string) {
         res.status(404).json({ error: "Target case to merge not found" });
         return;
       }
+      if ((primary.legal_hold || other.legal_hold) && !req.body?.confirm_legal_hold) {
+        res.status(409).json({
+          error: "Merge cannot cross a legal_hold without explicit confirm_legal_hold approval.",
+        });
+        return;
+      }
       const merged = {
         ...primary,
         channels: Array.from(new Set([...primary.channels, ...other.channels])),
@@ -607,23 +668,56 @@ export function createTriageServer(dbPath?: string) {
     const cfg = store.getConfig();
     const nowMs = Date.now();
     for (const c of store.getCases()) {
+      let updatedCase = c;
+      let changed = false;
+
+      // 1. SLA Anti-Starvation Sweep
+      const p = computePriority(c, cfg, nowMs);
+      if (p.breach && p.effective_lane !== c.lane) {
+        const nowIso = new Date(nowMs).toISOString();
+        updatedCase = {
+          ...updatedCase,
+          lane: p.effective_lane,
+          reason_codes: Array.from(new Set([...(updatedCase.reason_codes ?? []), "SLA_BREACH"])),
+          sla: {
+            sla_minutes: p.sla_minutes,
+            elapsed_minutes: p.elapsed_min,
+            sla_pct: p.sla_pct,
+            breach: true,
+          },
+          events: [
+            ...updatedCase.events,
+            {
+              id: `EVT-${nowMs}-SLA`,
+              type: "sweep_reassessment" as const,
+              at: nowIso,
+              actor: "sweep-schedule",
+              summary: `Anti-starvation SLA breach (${Math.round(p.sla_pct * 100)}%): promoted ${c.lane} -> ${p.effective_lane}`,
+              policy_version: cfg.policy_version,
+            },
+          ],
+        };
+        changed = true;
+      }
+
+      // 2. Unacked alert escalation ladder
       if (
-        c.next_escalation_at &&
-        nowMs >= Date.parse(c.next_escalation_at) &&
-        c.alerts.some((a) => !a.acked_at)
+        updatedCase.next_escalation_at &&
+        nowMs >= Date.parse(updatedCase.next_escalation_at) &&
+        updatedCase.alerts.some((a) => !a.acked_at)
       ) {
-        const nextStep = c.escalation_step + 1;
+        const nextStep = updatedCase.escalation_step + 1;
         if (nextStep <= 2) {
           const nowIso = new Date(nowMs).toISOString();
-          const updated = {
-            ...c,
+          updatedCase = {
+            ...updatedCase,
             escalation_step: nextStep,
             next_escalation_at:
               nextStep === 1
                 ? new Date(nowMs + cfg.escalation_schedule_seconds.repage * 1000).toISOString()
                 : null,
             alerts: [
-              ...c.alerts,
+              ...updatedCase.alerts,
               {
                 id: `ALT-${nowMs}-ESC`,
                 owner: "Nandini Rao (Support Lead) + Backup",
@@ -634,7 +728,7 @@ export function createTriageServer(dbPath?: string) {
               },
             ],
             events: [
-              ...c.events,
+              ...updatedCase.events,
               {
                 id: `EVT-${nowMs}-ESC`,
                 type: "escalation" as const,
@@ -646,9 +740,13 @@ export function createTriageServer(dbPath?: string) {
             ],
             status: "escalated" as const,
           };
-          store.upsertCase(updated);
-          broadcastSse({ type: "case_upsert", case: updated });
+          changed = true;
         }
+      }
+
+      if (changed) {
+        store.upsertCase(updatedCase);
+        broadcastSse({ type: "case_upsert", case: updatedCase });
       }
     }
   }

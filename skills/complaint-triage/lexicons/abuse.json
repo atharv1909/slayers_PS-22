@@ -1,0 +1,208 @@
+{
+  "version": "2026-12-12",
+  "note": "Abuse, profanity, threat, and welfare lexicon data per Spec §6. Never echoed in drafts; masked in UI/logs.",
+  "entries": [
+    {
+      "term": "useless idiots",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 2,
+      "category": "insult",
+      "target_required": true,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "idiots",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 2,
+      "category": "insult",
+      "target_required": true,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "morons",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 2,
+      "category": "insult",
+      "target_required": true,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "damn",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": true,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "bloody",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": true,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "fuck",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "fucking",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "shit",
+      "language": "en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "bakwaas",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": true,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "bekaar",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": true,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "chutiya",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 2,
+      "category": "insult",
+      "target_required": true,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "haramkhor",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 2,
+      "category": "insult",
+      "target_required": true,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "saala",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 0,
+      "category": "profanity",
+      "target_required": true,
+      "mild_in_context": true,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "bc",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "mc",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 1,
+      "category": "profanity",
+      "target_required": false,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    },
+    {
+      "term": "bsdk",
+      "language": "hi-en",
+      "script": "Latin",
+      "severity_default": 2,
+      "category": "insult",
+      "target_required": true,
+      "mild_in_context": false,
+      "reviewed_by": "ops-seed"
+    }
+  ],
+  "welfare_patterns": [
+    "jeene ka mann nahi",
+    "jeene ki iccha nahi",
+    "mar jaunga",
+    "mar jaungi",
+    "khudkushi",
+    "kill myself",
+    "end my life",
+    "want to die",
+    "suicide",
+    "self harm",
+    "self-harm",
+    "no reason to live",
+    "जीने का मन नहीं",
+    "मर जाना चाहता",
+    "आत्महत्या"
+  ],
+  "staff_violence_patterns": [
+    "office aake tod dunga",
+    "tod dunga",
+    "destroy your office",
+    "destroy your shop",
+    "burn your office",
+    "beat up your technician",
+    "come to your office and",
+    "jaanse maar dunga",
+    "jaan se maar"
+  ],
+  "sexual_harassment_patterns": [
+    "send me your pic",
+    "send your photo baby",
+    "come to my room",
+    "sleep with me",
+    "sexy voice",
+    "rape you",
+    "nude"
+  ],
+  "hate_slur_markers": {
+    "hate_caste": ["low caste", "chamar", "bhangi", "casteist_slur_marker"],
+    "hate_religion": ["terrorist religion", "religious_slur_marker"],
+    "hate_region": ["go back to your state", "regional_slur_marker"]
+  }
+}

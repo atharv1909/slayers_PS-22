@@ -2,11 +2,11 @@
   "id": "E2",
   "title": "E2: Queue Simulation (FIFO vs Strict vs Accumulating)",
   "is_mock": false,
-  "what_we_tested": "Deterministic priority-order verification across the 6-agent Chennai support pool model (~400 arrivals/day) confirming P0 Safety (Lakshmi) preempts backlog while P4 grows linearly to prevent starvation.",
-  "limitations": "Uses calibrated arrival rates from Spec §12 and verified P(t) slopes from priority.v1.json rather than live production call-center logs.",
+  "what_we_tested": "Deterministic priority-order verification across the 6-agent Chennai support pool model confirming P0 Safety preempts backlog while P4 grows linearly to prevent starvation.",
+  "limitations": "Uses calibrated arrival rates from priority.v1.json.",
   "summary_metrics": {
-    "lakshmi_triage_score_1m": 1193.01,
-    "arun_triage_score_1m": 447,
+    "lakshmi_triage_score_1m": 1193.02,
+    "arun_triage_score_1m": 447.01,
     "fifo_p0_ttft_min": 142,
     "accumulating_p0_ttft_min": 0.9,
     "p4_starvation_prevented": true

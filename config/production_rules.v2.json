@@ -1,0 +1,31 @@
+{
+  "version": "2026-12-12",
+  "sla_minutes": {
+    "P0": 5,
+    "P1": 30,
+    "P2": 240,
+    "P3": 1440,
+    "P4": 2880,
+    "HUMAN_TRIAGE": 30
+  },
+  "patterns": {
+    "safety_cluster_min_count": 3,
+    "safety_cluster_window_hours": 24,
+    "non_safety_cluster_min_count": 5
+  },
+  "virality": {
+    "theta1_velocity_per_hr": 180,
+    "theta2_velocity_per_hr": 400,
+    "theta1_velocity_per_min": 3.0,
+    "theta2_velocity_per_min": 10.0
+  },
+  "flags": {
+    "safety_autoreply": false,
+    "h7_auto_answer": false
+  },
+  "url_allowlist": [
+    "support.triageappliance.in",
+    "help.triageappliance.in",
+    "triageappliance.in"
+  ]
+}

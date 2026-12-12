@@ -84,6 +84,28 @@ export const ExtractionSchema = z.object({
   }),
   public: z.boolean(),
   engagement_snapshot: EngagementSnapshotSchema.nullable(),
+  language_detail: z
+    .object({
+      top: z.array(z.object({ code: z.string(), conf: z.number() })),
+      scripts: z.array(z.string()),
+      romanised: z.boolean(),
+      code_mix: z.array(z.string()),
+      reply_tier: z.enum(["A", "B", "C"]).default("A"),
+      needs_native_reviewer: z.boolean().default(false),
+      language_unknown: z.boolean().default(false),
+    })
+    .optional(),
+  abuse: z
+    .object({
+      severity: z.number().int().min(0).max(4),
+      categories: z.array(z.string()),
+      welfare_flag: z.boolean().default(false),
+      matched_terms_masked: z.array(z.string()).default([]),
+      staff_welfare_note: z.string().nullable().optional(),
+    })
+    .optional(),
+  pii_redacted_types: z.array(z.string()).optional(),
+  injection_detected: z.boolean().optional(),
 });
 export type Extraction = z.infer<typeof ExtractionSchema>;
 
@@ -272,6 +294,47 @@ export const CaseSchema = z.object({
   assignee: z.string().nullable().optional(),
   arrived_at: z.string(),
   status: z.enum(["open", "pending_approval", "escalated", "resolved"]),
+  reason_codes: z.array(z.string()).optional(),
+  evidence: z
+    .array(
+      z.object({
+        message_id: z.string(),
+        quote: z.string(),
+        supports: z.string(),
+      })
+    )
+    .optional(),
+  facts: z
+    .array(
+      z.object({
+        claim: z.string(),
+        source: z.string(),
+        retrieved_at: z.string(),
+      })
+    )
+    .optional(),
+  conflicts: z
+    .array(
+      z.object({
+        customer_says: z.string(),
+        records_say: z.string(),
+        resolution: z.string(),
+      })
+    )
+    .optional(),
+  unknowns: z.array(z.string()).optional(),
+  legal_hold: z.boolean().optional(),
+  welfare_human_only: z.boolean().optional(),
+  needs_native_reviewer: z.boolean().optional(),
+  intent_hardened: z.boolean().optional(),
+  sla: z
+    .object({
+      sla_minutes: z.number().positive(),
+      elapsed_minutes: z.number().nonnegative(),
+      sla_pct: z.number().nonnegative(),
+      breach: z.boolean(),
+    })
+    .optional(),
 });
 export type Case = z.infer<typeof CaseSchema>;
 
@@ -379,3 +442,95 @@ export const AuditEntrySchema = z.object({
   at: z.string(),
 });
 export type AuditEntry = z.infer<typeof AuditEntrySchema>;
+
+export const TriageRecordSchema = z.object({
+  case_id: z.string(),
+  message_ids: z.array(z.string()),
+  tier: LaneSchema,
+  score: z.number(),
+  route: z.enum([
+    "safety",
+    "legal",
+    "integrity",
+    "social",
+    "logistics",
+    "refunds",
+    "product",
+    "general",
+    "auto_answer",
+    "language_desk",
+    "duty_lead",
+  ]),
+  reason_codes: z.array(z.string()),
+  evidence: z.array(
+    z.object({
+      message_id: z.string(),
+      quote: z.string(),
+      supports: z.string(),
+    })
+  ),
+  intent_timeline: z.array(
+    z.object({
+      message_id: z.string(),
+      intent: IntentStateSchema,
+      ts: z.string(),
+    })
+  ),
+  current_intent: IntentStateSchema,
+  intent_confidence: z.number().min(0).max(1),
+  facts: z.array(
+    z.object({
+      claim: z.string(),
+      source: z.string(),
+      retrieved_at: z.string(),
+    })
+  ),
+  conflicts: z.array(
+    z.object({
+      customer_says: z.string(),
+      records_say: z.string(),
+      resolution: z.string(),
+    })
+  ),
+  unknowns: z.array(z.string()),
+  language: z.object({
+    understood: z.string(),
+    reply: z.string(),
+    confidence: z.number().min(0).max(1),
+    needs_native_reviewer: z.boolean(),
+  }),
+  abuse: z.object({
+    severity: z.number().int().min(0).max(4),
+    categories: z.array(z.string()),
+  }),
+  wait: z.object({
+    first_seen: z.string(),
+    sla_minutes: z.number().positive(),
+    elapsed_minutes: z.number().nonnegative(),
+    sla_pct: z.number().nonnegative(),
+    breach: z.boolean(),
+  }),
+  actions_proposed: z.array(
+    z.object({
+      type: z.string(),
+      requires_approval: z.boolean(),
+    })
+  ),
+  draft: z
+    .object({
+      channel: ChannelSchema,
+      language: z.string(),
+      text: z.string(),
+      grounding: z.array(z.string()),
+      lint: z.enum(["pass", "fail", "suppressed"]),
+    })
+    .nullable(),
+  needs_human: z.boolean(),
+  human_reason: z.string(),
+  model_versions: z.object({
+    skill: z.string(),
+    lexicon: z.string(),
+    policy: z.string(),
+  }),
+});
+export type TriageRecord = z.infer<typeof TriageRecordSchema>;

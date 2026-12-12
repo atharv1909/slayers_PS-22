@@ -84,6 +84,28 @@ export const ExtractionSchema = z.object({
   }),
   public: z.boolean(),
   engagement_snapshot: EngagementSnapshotSchema.nullable(),
+  language_detail: z
+    .object({
+      top: z.array(z.object({ code: z.string(), conf: z.number() })),
+      scripts: z.array(z.string()),
+      romanised: z.boolean(),
+      code_mix: z.array(z.string()),
+      reply_tier: z.enum(["A", "B", "C"]).default("A"),
+      needs_native_reviewer: z.boolean().default(false),
+      language_unknown: z.boolean().default(false),
+    })
+    .optional(),
+  abuse: z
+    .object({
+      severity: z.number().int().min(0).max(4),
+      categories: z.array(z.string()),
+      welfare_flag: z.boolean().default(false),
+      matched_terms_masked: z.array(z.string()).default([]),
+      staff_welfare_note: z.string().nullable().optional(),
+    })
+    .optional(),
+  pii_redacted_types: z.array(z.string()).optional(),
+  injection_detected: z.boolean().optional(),
 });
 export type Extraction = z.infer<typeof ExtractionSchema>;
 
@@ -272,6 +294,47 @@ export const CaseSchema = z.object({
   assignee: z.string().nullable().optional(),
   arrived_at: z.string(),
   status: z.enum(["open", "pending_approval", "escalated", "resolved"]),
+  reason_codes: z.array(z.string()).optional(),
+  evidence: z
+    .array(
+      z.object({
+        message_id: z.string(),
+        quote: z.string(),
+        supports: z.string(),
+      })
+    )
+    .optional(),
+  facts: z
+    .array(
+      z.object({
+        claim: z.string(),
+        source: z.string(),
+        retrieved_at: z.string(),
+      })
+    )
+    .optional(),
+  conflicts: z
+    .array(
+      z.object({
+        customer_says: z.string(),
+        records_say: z.string(),
+        resolution: z.string(),
+      })
+    )
+    .optional(),
+  unknowns: z.array(z.string()).optional(),
+  legal_hold: z.boolean().optional(),
+  welfare_human_only: z.boolean().optional(),
+  needs_native_reviewer: z.boolean().optional(),
+  intent_hardened: z.boolean().optional(),
+  sla: z
+    .object({
+      sla_minutes: z.number().positive(),
+      elapsed_minutes: z.number().nonnegative(),
+      sla_pct: z.number().nonnegative(),
+      breach: z.boolean(),
+    })
+    .optional(),
 });
 export type Case = z.infer<typeof CaseSchema>;
 

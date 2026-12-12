@@ -1,0 +1,30 @@
+{
+  "version": "2026-12-12",
+  "languages": [
+    { "code": "as", "name": "Assamese", "scripts": ["Bengali"], "reply_tier": "B", "lexicon_status": "unreviewed", "notes": "Distinguish from Bengali via ৰ, ৱ and lexical cues" },
+    { "code": "bn", "name": "Bengali", "scripts": ["Bengali", "Latin"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Heavy romanised Banglish use" },
+    { "code": "brx", "name": "Bodo", "scripts": ["Devanagari"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Low-resource Devanagari" },
+    { "code": "doi", "name": "Dogri", "scripts": ["Devanagari"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Low-resource Devanagari" },
+    { "code": "gu", "name": "Gujarati", "scripts": ["Gujarati", "Latin"], "reply_tier": "A", "lexicon_status": "seed", "notes": "" },
+    { "code": "hi", "name": "Hindi", "scripts": ["Devanagari"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Hinglish romanised code-mix also first-class" },
+    { "code": "kn", "name": "Kannada", "scripts": ["Kannada", "Latin"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Kannada-English mix common" },
+    { "code": "ks", "name": "Kashmiri", "scripts": ["Perso-Arabic", "Devanagari"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Multi-script; diacritics dropped" },
+    { "code": "kok", "name": "Konkani", "scripts": ["Devanagari", "Latin", "Kannada", "Malayalam"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Multi-script by region" },
+    { "code": "mai", "name": "Maithili", "scripts": ["Devanagari"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Devanagari distinct from Hindi" },
+    { "code": "ml", "name": "Malayalam", "scripts": ["Malayalam", "Latin"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Manglish romanised common" },
+    { "code": "mni", "name": "Manipuri (Meitei)", "scripts": ["Meitei Mayek", "Bengali"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Two scripts in the wild" },
+    { "code": "mr", "name": "Marathi", "scripts": ["Devanagari"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Distinguish from Hindi via lexical cues (आहे, मधून, येतोय)" },
+    { "code": "ne", "name": "Nepali", "scripts": ["Devanagari"], "reply_tier": "B", "lexicon_status": "unreviewed", "notes": "Devanagari distinct from Hindi" },
+    { "code": "or", "name": "Odia", "scripts": ["Odia"], "reply_tier": "B", "lexicon_status": "unreviewed", "notes": "" },
+    { "code": "pa", "name": "Punjabi", "scripts": ["Gurmukhi", "Perso-Arabic"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Gurmukhi primary" },
+    { "code": "sa", "name": "Sanskrit", "scripts": ["Devanagari"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Formal register" },
+    { "code": "sat", "name": "Santali", "scripts": ["Ol Chiki", "Devanagari", "Bengali", "Odia", "Latin"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Often Ol Chiki or Devanagari" },
+    { "code": "sd", "name": "Sindhi", "scripts": ["Perso-Arabic", "Devanagari"], "reply_tier": "C", "lexicon_status": "unreviewed", "notes": "Two scripts" },
+    { "code": "ta", "name": "Tamil", "scripts": ["Tamil", "Latin"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Tanglish romanised common" },
+    { "code": "te", "name": "Telugu", "scripts": ["Telugu", "Latin"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Tenglish romanised common" },
+    { "code": "ur", "name": "Urdu", "scripts": ["Perso-Arabic"], "reply_tier": "A", "lexicon_status": "seed", "notes": "RTL Perso-Arabic" },
+    { "code": "en", "name": "English / Indian English", "scripts": ["Latin"], "reply_tier": "A", "lexicon_status": "reviewed", "notes": "" },
+    { "code": "hi-en", "name": "Hinglish (Romanised Hindi-English)", "scripts": ["Latin"], "reply_tier": "A", "lexicon_status": "seed", "notes": "Code-mixed Latin" },
+    { "code": "ta-en", "name": "Tanglish (Romanised Tamil-English)", "scripts": ["Latin"], "reply_tier": "B", "lexicon_status": "seed", "notes": "Code-mixed Latin" }
+  ]
+}

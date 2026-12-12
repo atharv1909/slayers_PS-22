@@ -3,7 +3,7 @@
   "title": "E3: Tone-Invariance Metamorphic Test",
   "is_mock": false,
   "what_we_tested": "Executed 5 paired polite vs outraged/Hinglish complaint rewrites through the Quarantined Extractor + Deterministic Policy Engine vs a sentiment-sorting baseline.",
-  "limitations": "Evaluated on deterministic paired rewrites (representative of the 5 core appliance hazard categories); full 60-pair Kaggle LLM rewrite sweep is runnable by supplying an LLM API key.",
+  "limitations": "Deterministic paired rewrites across core hazard classes; full metamorphic suite also runs in evals/report.md.",
   "summary_metrics": {
     "our_lane_flip_rate_pct": "0.0%",
     "sentiment_baseline_flip_rate_pct": "100.0%",

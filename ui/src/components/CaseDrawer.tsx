@@ -394,6 +394,16 @@ export function CaseDrawer() {
                           {h.class}: {config.classes[h.class]?.label}
                         </span>
                       ))}
+                      {m.extraction.abuse && m.extraction.abuse.severity > 0 && (
+                        <span className="font-mono-code rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">
+                          Abuse S{m.extraction.abuse.severity} ({m.extraction.abuse.categories.join(", ")})
+                        </span>
+                      )}
+                      {m.extraction.language_detail?.needs_native_reviewer && (
+                        <span className="font-mono-code rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:text-indigo-300">
+                          Language Desk ({m.extraction.language})
+                        </span>
+                      )}
                       <span className="rounded-full border border-zinc-300 bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                         Tone: {m.extraction.emotion_register.label} ({m.extraction.emotion_register.score_1_to_5}/5) — NOT used in priority
                       </span>
@@ -401,6 +411,11 @@ export function CaseDrawer() {
                   </div>
                 ))}
               </div>
+              {activeCase.welfare_human_only && (
+                <div className="mt-3 rounded-xl border border-[#E5484D] bg-[#E5484D]/12 p-2.5 text-xs text-[#9B1C1C] dark:text-[#FFD4D6]">
+                  <strong>Welfare / Self-Harm Protocol (Human-Only):</strong> No bot reply or template allowed. Surface verified India helplines (Tele-MANAS 14416 / 112 per <code>policy:helplines_v1</code>) in Duty Lead outreach only.
+                </div>
+              )}
 
               {/* Engagement Velocity Sparkline (for @divya.cooks / H4) */}
               {latestMsg.extraction.engagement_snapshot?.history && (
@@ -647,6 +662,16 @@ export function CaseDrawer() {
               {activeCase.record_check.note && (
                 <div className="mt-2 rounded-xl bg-amber-500/12 p-2 text-xs text-amber-900 dark:text-amber-200">
                   {activeCase.record_check.note}
+                </div>
+              )}
+              {activeCase.unknowns && activeCase.unknowns.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                  <span className="font-semibold">Unknowns (abstained):</span>
+                  {activeCase.unknowns.map((u) => (
+                    <span key={u} className="font-mono-code rounded bg-[var(--bg-subtle)] px-2 py-0.5">
+                      {u}
+                    </span>
+                  ))}
                 </div>
               )}
               {activeCase.record_check.owner_only_fields && (

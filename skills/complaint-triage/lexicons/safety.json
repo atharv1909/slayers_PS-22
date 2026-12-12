@@ -1,0 +1,61 @@
+{
+  "version": "2026-12-12",
+  "note": "Starter safety seed lexicon per Spec §5.5. Seed entries carry status='seed' until native-speaker signoff; remaining 12 languages carry status='unreviewed' and rely on semantic/gloss/tripwire + fail-safe escalation.",
+  "entries": [
+    { "language": "en", "script": "Latin", "sense": "SAFETY_ELECTRICAL", "status": "reviewed", "terms": ["sparking sound", "sparking", "sparks", "spark", "short circuit", "electric shock", "got a shock", "shocked", "burning smell", "melted wire", "wire looks melted", "hot plug", "plug gets very hot", "emitting smoke", "smoke"] },
+    { "language": "en", "script": "Latin", "sense": "SAFETY_GAS", "status": "reviewed", "terms": ["gas smell", "gas leak", "hissing gas", "lpg leak", "gas leaking"] },
+    { "language": "en", "script": "Latin", "sense": "SAFETY_FIRE_EXPLOSION", "status": "reviewed", "terms": ["caught fire", "on fire", "flames", "exploded", "explosion", "burst", "blast"] },
+    { "language": "en", "script": "Latin", "sense": "SAFETY_INJURY", "status": "reviewed", "terms": ["injured", "burnt hand", "got burned", "burn injury", "child touched", "baby touched", "electrocuted"] },
+
+    { "language": "hi", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["चिंगारी", "चिंगारियां", "जलने की बदबू", "जलने की गंध", "करंट लगना", "करंट लगा", "करंट लग रहा", "शॉर्ट सर्किट", "धुआं", "धुआँ", "बिजली का झटका", "तार पिघल"] },
+    { "language": "hi", "script": "Devanagari", "sense": "SAFETY_GAS", "status": "seed", "terms": ["गैस रिसाव", "गैस की गंध", "गैस लीक", "गैस की बदबू"] },
+    { "language": "hi", "script": "Devanagari", "sense": "SAFETY_FIRE_EXPLOSION", "status": "seed", "terms": ["आग लग", "आग पकड़", "धमाका", "फट गया", "ब्लास्ट"] },
+
+    { "language": "hi-en", "script": "Latin", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["chingari", "chinghari", "cingari", "jalne ki smell", "jalne ki badbu", "jalne ka smell", "current lag", "current laga", "current lagna", "current maar", "short circuit", "dhuan", "dhuaan", "wire pighal", "garam plug"] },
+    { "language": "hi-en", "script": "Latin", "sense": "SAFETY_GAS", "status": "seed", "terms": ["gas leak", "gas ki smell", "gas ki badbu", "gas risav"] },
+    { "language": "hi-en", "script": "Latin", "sense": "SAFETY_FIRE_EXPLOSION", "status": "seed", "terms": ["aag lag", "aag pakad", "blast ho", "phat gaya"] },
+
+    { "language": "mr", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["ठिणग्या", "ठिणगी", "जळण्याचा वास", "शॉक लागला", "करंट लागला", "धूर", "आग"] },
+    { "language": "mr", "script": "Devanagari", "sense": "SAFETY_GAS", "status": "seed", "terms": ["गॅस गळती", "गॅसचा वास"] },
+
+    { "language": "bn", "script": "Bengali", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["স্ফুলিঙ্গ", "পোড়া গন্ধ", "শক খেয়েছি", "শক লেগেছে", "ধোঁয়া", "আগুন"] },
+    { "language": "bn", "script": "Bengali", "sense": "SAFETY_GAS", "status": "seed", "terms": ["গ্যাস লিক", "গ্যাসের গন্ধ"] },
+
+    { "language": "ta", "script": "Tamil", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["தீப்பொறி", "எரிந்த வாசனை", "எரியும் வாசனை", "மின்சாரம் தாக்கியது", "ஷாக்", "புகை", "தீ"] },
+    { "language": "ta", "script": "Tamil", "sense": "SAFETY_GAS", "status": "seed", "terms": ["கேஸ் கசிவு", "கேஸ் வாசனை"] },
+
+    { "language": "ta-en", "script": "Latin", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["spark varudhu", "theepori", "burning smell varudhu", "vaasanai varudhu", "current adikkudhu", "shock adikkudhu", "pugai", "thee"] },
+    { "language": "ta-en", "script": "Latin", "sense": "SAFETY_GAS", "status": "seed", "terms": ["gas leak", "gas smell varudhu"] },
+
+    { "language": "te", "script": "Telugu", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["నిప్పురవ్వలు", "కాలిన వాసన", "కరెంట్ షాక్", "మంటలు", "పొగ"] },
+    { "language": "te", "script": "Telugu", "sense": "SAFETY_GAS", "status": "seed", "terms": ["గ్యాస్ లీక్", "గ్యాస్ వాసన"] },
+
+    { "language": "kn", "script": "Kannada", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["ಕಿಡಿ", "ಸುಟ್ಟ ವಾಸನೆ", "ಶಾಕ್ ಹೊಡೆದಿದೆ", "ಬೆಂಕಿ", "ಹೊಗೆ"] },
+    { "language": "kn", "script": "Kannada", "sense": "SAFETY_GAS", "status": "seed", "terms": ["ಗ್ಯಾಸ್ ಸೋರಿಕೆ", "ಗ್ಯಾಸ್ ವಾಸನೆ"] },
+
+    { "language": "ml", "script": "Malayalam", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["തീപ്പൊരി", "കരിഞ്ഞ മണം", "ഷോക്ക് അടിച്ചു", "തീ", "പുക"] },
+    { "language": "ml", "script": "Malayalam", "sense": "SAFETY_GAS", "status": "seed", "terms": ["ഗ്യാസ് ലീക്ക്", "ഗ്യാസ് മണം"] },
+
+    { "language": "gu", "script": "Gujarati", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["તણખા", "બળવાની વાસ", "કરંટ લાગ્યો", "આગ", "ધુમાડો"] },
+    { "language": "gu", "script": "Gujarati", "sense": "SAFETY_GAS", "status": "seed", "terms": ["ગેસ લીક", "ગેસની વાસ"] },
+
+    { "language": "pa", "script": "Gurmukhi", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["ਚੰਗਿਆੜੀ", "ਚੰਗਿਆੜੀਆਂ", "ਸੜਨ ਦੀ ਬੋ", "ਕਰੰਟ ਲੱਗਾ", "ਅੱਗ", "ਧੂੰਆਂ"] },
+    { "language": "pa", "script": "Gurmukhi", "sense": "SAFETY_GAS", "status": "seed", "terms": ["ਗੈਸ ਲੀਕ", "ਗੈਸ ਦੀ ਬੋ"] },
+
+    { "language": "ur", "script": "Perso-Arabic", "sense": "SAFETY_ELECTRICAL", "status": "seed", "terms": ["چنگاری", "چنگاریاں", "جلنے کی بو", "کرنٹ لگنا", "آگ", "دھواں"] },
+    { "language": "ur", "script": "Perso-Arabic", "sense": "SAFETY_GAS", "status": "seed", "terms": ["گیس لیک", "گیس کی بو"] },
+
+    { "language": "as", "script": "Bengali", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "brx", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "doi", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "ks", "script": "Perso-Arabic", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "kok", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "mai", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "mni", "script": "Meitei Mayek", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "ne", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "or", "script": "Odia", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "sa", "script": "Devanagari", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "sat", "script": "Ol Chiki", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] },
+    { "language": "sd", "script": "Perso-Arabic", "sense": "SAFETY_ELECTRICAL", "status": "unreviewed", "terms": [] }
+  ]
+}

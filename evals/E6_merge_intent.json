@@ -2,8 +2,8 @@
   "id": "E6",
   "title": "E6: Cross-Channel Merge & Intent Supersession",
   "is_mock": false,
-  "what_we_tested": "Verified hard-key auto-merge on Arun Prakash (4 messages -> 1 case, open_query ×3 -> cancel_requested) and conservative non-merging on soft-link candidates (Rohan CASE-009 <-> CASE-010).",
-  "limitations": "Evaluated on the gold queue fixture and OrderDesk hard-key linkage rules.",
+  "what_we_tested": "Verified hard-key auto-merge on Arun Prakash (4 messages -> 1 case, cancel_requested) and conservative non-merging on soft-link candidates.",
+  "limitations": "Evaluated on gold queue fixture and OrderDesk hard-key linkage rules.",
   "summary_metrics": {
     "arun_merged_message_count": 4,
     "arun_latest_intent": "cancel_requested",

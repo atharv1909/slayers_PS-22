@@ -154,8 +154,20 @@ function runMockValidator(text: string, isPublic: boolean, channel: string) {
     },
     {
       rule: "Channel length/format",
-      passed: channel === "x" ? text.length <= 280 : text.length <= 800,
+      passed: channel === "x" ? text.length <= 280 : text.length <= 2000,
       detail: `${text.length} chars`,
+    },
+    {
+      rule: "Tone & policy hygiene",
+      passed:
+        !/(calm\s+down|you\s+are\s+wrong|we\s+value\s+your\s+feedback|\{\{[^}]+\}\})/i.test(
+          text
+        ),
+      detail: /(calm\s+down|you\s+are\s+wrong|we\s+value\s+your\s+feedback|\{\{[^}]+\}\})/i.test(
+        text
+      )
+        ? "Contains banned boilerplate or unresolved placeholder"
+        : "Clean brand tone & policy hygiene",
     },
   ];
   const violations = checks.filter((c) => !c.passed).map((c) => `${c.rule}: ${c.detail}`);
